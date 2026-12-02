@@ -5,7 +5,7 @@ import AppFooter from '@/components/global/AppFooter.vue'
 
 const markdownContent = `# Política de Privacidade  
 **Agenda Doutor**  
-Última atualização: 20 de dezembro de 2025
+Última atualização: 2 de dezembro de 2026
 
 ---
 
@@ -59,7 +59,9 @@ Todos os terceiros seguem padrões adequados de segurança da informação.
 ## 5. Armazenamento e Segurança
 Os dados são armazenados em ambientes seguros, com medidas técnicas e administrativas adequadas.
 
-O Agenda Doutor adota boas práticas de segurança para prevenir acessos não autorizados, vazamentos ou uso indevido.
+O Agenda Doutor adota boas práticas de segurança para prevenir acessos não autorizados, vazamentos ou uso indevido, e realiza backups diários.
+
+Os arquivos enviados (fotos, documentos e assinaturas) ficam em armazenamento em nuvem com controle de acesso. Detalhes nas [Diretrizes do Software](/diretrizes).
 
 ---
 
@@ -69,7 +71,9 @@ Os dados pessoais serão mantidos pelo período necessário para:
 - execução do contrato;
 - exercício regular de direitos.
 
-Após esse período, poderão ser anonimizados ou excluídos.
+Quando a assinatura é cancelada, os dados da clínica **não são excluídos** e ficam preservados, sem acesso, até a clínica voltar a assinar ou pedir a exclusão. Os registros de mensagens de WhatsApp enviadas são mantidos por 1 mês.
+
+Mediante solicitação, os dados poderão ser anonimizados ou excluídos, ressalvadas as informações que a lei obrigue a manter, como o prontuário.
 
 ---
 
@@ -100,7 +104,7 @@ Esta Política poderá ser atualizada periodicamente. O uso contínuo da platafo
 ---
 
 ## 10. Contato
-Questões relacionadas à privacidade podem ser encaminhadas pelos canais oficiais da plataforma.
+Questões de privacidade podem ser enviadas pelo WhatsApp de suporte: [(11) 92192-3978](https://wa.me/5511921923978).
 `
 
 const compiledMarkdown = marked(markdownContent)

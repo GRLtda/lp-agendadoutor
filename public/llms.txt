@@ -18,6 +18,7 @@
 - [Página inicial](https://www.agendadoutor.com/): visão geral, funcionalidades, benefícios e dúvidas frequentes.
 - [Novidades e atualizações](https://www.agendadoutor.com/atualizacao): histórico de melhorias da plataforma.
 - [Termos de uso](https://www.agendadoutor.com/termos): condições de utilização do serviço.
+- [Diretrizes do software](https://www.agendadoutor.com/diretrizes): regras de assinatura, dados, WhatsApp, disponibilidade e uso do sistema.
 - [Política de privacidade](https://www.agendadoutor.com/privacidade): informações sobre coleta, uso e proteção de dados.
 - [LGPD](https://www.agendadoutor.com/lgpd): práticas relacionadas à Lei Geral de Proteção de Dados.
 

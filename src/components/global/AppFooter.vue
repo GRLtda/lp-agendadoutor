@@ -47,6 +47,7 @@ import logoWhatsapp from '@/assets/logo_whatsapp.svg'
       <div class="footer-col links-col">
         <h4>Legal</h4>
         <router-link to="/termos" data-track-click="footer_legal_termos">Termos de Uso</router-link>
+        <router-link to="/diretrizes" data-track-click="footer_legal_diretrizes">Diretrizes</router-link>
         <router-link to="/privacidade" data-track-click="footer_legal_privacidade">Privacidade</router-link>
         <router-link to="/lgpd" data-track-click="footer_legal_lgpd">LGPD</router-link>
       </div>
