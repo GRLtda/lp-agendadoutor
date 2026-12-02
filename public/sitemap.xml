@@ -15,6 +15,11 @@
     <priority>0.2</priority>
   </url>
   <url>
+    <loc>https://www.agendadoutor.com/diretrizes</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
     <loc>https://www.agendadoutor.com/privacidade</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>

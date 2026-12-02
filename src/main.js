@@ -31,6 +31,7 @@ export function includedRoutes() {
   return [
     '/',
     '/termos',
+    '/diretrizes',
     '/privacidade',
     '/lgpd',
     '/atualizacao',

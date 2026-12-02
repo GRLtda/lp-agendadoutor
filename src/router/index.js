@@ -31,6 +31,15 @@ export const routes = [
         },
     },
     {
+        path: '/diretrizes',
+        name: 'guidelines',
+        component: () => import('../views/DiretrizesView.vue'),
+        meta: {
+            title: 'Diretrizes do Software | Agenda Doutor',
+            description: 'Regras de assinatura, armazenamento de dados, WhatsApp, disponibilidade e uso correto do sistema Agenda Doutor.',
+        },
+    },
+    {
         path: '/privacidade',
         name: 'privacy',
         component: () => import('../views/PrivacyPolicyView.vue'),

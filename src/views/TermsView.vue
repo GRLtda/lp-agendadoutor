@@ -5,90 +5,105 @@ import AppFooter from '@/components/global/AppFooter.vue'
 
 const markdownContent = `# Termos de Uso  
 **Agenda Doutor**  
-Última atualização: 20 de dezembro de 2025
+Última atualização: 2 de dezembro de 2026
+
+Estes Termos valem em conjunto com as [Diretrizes do Software](/diretrizes), a [Política de Privacidade](/privacidade) e a página de [LGPD](/lgpd). Em caso de dúvida, as Diretrizes detalham as regras de assinatura, dados, WhatsApp, disponibilidade e uso do sistema.
 
 ---
 
 ## 1. Aceitação dos Termos
-Ao acessar, criar uma conta ou utilizar a plataforma **Agenda Doutor**, o usuário declara que leu, compreendeu e concorda integralmente com estes Termos de Uso. Caso não concorde com qualquer disposição aqui prevista, o uso da plataforma deve ser imediatamente interrompido.
+Ao acessar, criar uma conta ou utilizar a plataforma **Agenda Doutor**, o usuário declara que leu, compreendeu e concorda com estes Termos e com as Diretrizes do Software. Quem não concorda deve interromper o uso imediatamente.
 
-Estes Termos constituem um contrato legalmente vinculante entre o usuário e o Agenda Doutor.
-
----
-
-## 2. Descrição da Plataforma
-O Agenda Doutor é uma plataforma digital destinada à gestão de clínicas e consultórios, oferecendo funcionalidades como:
-- agendamento de atendimentos;
-- prontuário eletrônico;
-- gestão administrativa e financeira;
-- organização de dados de pacientes;
-- comunicação interna e operacional.
+Estes Termos formam um contrato entre o usuário (a clínica, o consultório ou o profissional contratante) e o Agenda Doutor.
 
 ---
 
-## 3. Elegibilidade e Cadastro
-Para utilizar a plataforma, o usuário declara que:
-- possui capacidade legal para contratar;
+## 2. O que é o Agenda Doutor
+O Agenda Doutor é um sistema online de gestão para clínicas e consultórios. Ele oferece, conforme o plano contratado:
+- agenda de atendimentos por profissional;
+- cadastro de pacientes, prontuário eletrônico e anamnese;
+- termos de consentimento com assinatura digital;
+- galeria de fotos e documentos dos pacientes;
+- gestão financeira e administrativa;
+- confirmações e lembretes de consulta por WhatsApp.
+
+O Agenda Doutor é uma ferramenta de apoio à gestão. Ele não presta atendimento de saúde, não substitui o julgamento do profissional e não é responsável pelas decisões clínicas tomadas com o seu uso.
+
+---
+
+## 3. Cadastro e Conta
+O usuário declara que:
+- tem capacidade legal para contratar;
 - fornece informações verdadeiras, completas e atualizadas;
-- é responsável por manter seus dados corretos.
+- é responsável por manter esses dados corretos.
 
-O Agenda Doutor poderá suspender ou cancelar contas que contenham informações falsas ou incompletas.
-
----
-
-## 4. Responsabilidades do Usuário
-O usuário é integralmente responsável por:
-- manter a confidencialidade de suas credenciais de acesso;
-- todas as atividades realizadas em sua conta;
-- garantir que o uso da plataforma esteja em conformidade com a legislação vigente.
-
-O Agenda Doutor não se responsabiliza por acessos não autorizados decorrentes de negligência do usuário.
+O acesso é pessoal. O usuário responde por sua senha e por tudo o que for feito com o seu login, e deve avisar o suporte imediatamente se suspeitar de acesso indevido. O Agenda Doutor pode suspender contas com dados falsos ou incompletos.
 
 ---
 
-## 5. Uso Proibido
-É expressamente proibido:
-- utilizar a plataforma para fins ilegais;
-- violar direitos de terceiros;
-- tentar acessar áreas restritas sem autorização;
-- inserir códigos maliciosos ou realizar engenharia reversa;
-- comprometer a segurança, integridade ou disponibilidade do sistema.
-
-O descumprimento poderá resultar em suspensão imediata da conta, sem prejuízo de medidas legais.
+## 4. Responsabilidades da Clínica
+A clínica contratante é responsável por:
+- todos os dados de pacientes e de terceiros que inserir no sistema, e pela licitude da sua coleta;
+- obter dos pacientes as autorizações necessárias, inclusive para contato por WhatsApp;
+- cadastrar apenas profissionais e equipe autorizados, dentro do limite do plano;
+- cumprir as normas do seu conselho profissional e a legislação de saúde, incluindo o sigilo e a guarda do prontuário;
+- manter cópia própria das informações que a lei exigir que guarde.
 
 ---
 
-## 6. Planos, Pagamentos e Cancelamento
-Algumas funcionalidades podem estar sujeitas à contratação de planos pagos.
+## 5. Planos, Pagamentos e Cancelamento
+Os planos, seus preços e limites são os exibidos na plataforma no momento da contratação. Os detalhes, como teste grátis, taxa de instalação, inadimplência e reembolso, estão nas [Diretrizes do Software](/diretrizes).
 
-- Valores, condições e funcionalidades poderão ser alterados mediante aviso prévio;
-- o cancelamento poderá ser solicitado conforme as regras do plano contratado;
-- tributos eventualmente incidentes são de responsabilidade do usuário.
+Em resumo:
+- a cobrança é **mensal e recorrente**, processada pela Stripe;
+- o cancelamento pode ser feito a qualquer momento pelo portal e vale ao fim do período já pago;
+- há reembolso em até **7 dias** da contratação, nos termos da lei;
+- reajustes de preço são avisados com **7 dias** de antecedência.
+
+---
+
+## 6. Uso Proibido
+É proibido, entre outras condutas, usar a plataforma para fins ilegais, tentar acessar áreas restritas, fazer engenharia reversa, copiar o sistema, extrair dados em massa (*scraping*), revender o acesso ou comprometer a segurança e a disponibilidade do serviço. A lista completa e as penalidades estão nas [Diretrizes do Software](/diretrizes).
 
 ---
 
 ## 7. Propriedade Intelectual
-Todo o conteúdo da plataforma, incluindo software, marcas, layout, textos e funcionalidades, é de propriedade exclusiva do **Agenda Doutor**, sendo protegido pela legislação brasileira e internacional.
+O software, as marcas, o layout, os textos e as funcionalidades do Agenda Doutor são de propriedade exclusiva dele e protegidos pela legislação brasileira e internacional. O usuário recebe apenas uma licença de uso, limitada, não exclusiva, intransferível e revogável, enquanto a assinatura estiver ativa.
 
-Nenhuma licença é concedida, exceto para uso regular da plataforma.
+Os dados que a clínica insere continuam sendo da clínica.
 
 ---
 
 ## 8. Limitação de Responsabilidade
-O Agenda Doutor não se responsabiliza por:
-- danos indiretos, lucros cessantes ou perda de dados;
-- falhas decorrentes de fatores externos;
-- uso inadequado da plataforma pelo usuário.
+O Agenda Doutor se esforça para manter o serviço estável e seguro, mas não responde por:
+- falhas de serviços de terceiros, como WhatsApp/Meta, Stripe, provedores de hospedagem, internet e operadoras;
+- bloqueio ou banimento do número de WhatsApp da clínica;
+- uso indevido da plataforma pelo usuário ou pela equipe dele;
+- lucros cessantes e danos indiretos;
+- perda de informações causada por ação ou omissão do usuário.
+
+Nos limites da lei, a responsabilidade total do Agenda Doutor fica limitada ao valor pago pelo usuário nos 3 meses anteriores ao fato. Esta cláusula não afasta direitos do consumidor que a lei não permita limitar.
 
 ---
 
-## 9. Alterações dos Termos
-Os Termos poderão ser atualizados periodicamente. O uso contínuo da plataforma após alterações indica aceitação automática das novas condições.
+## 9. Suspensão e Encerramento
+O Agenda Doutor pode suspender ou encerrar a conta em caso de descumprimento destes Termos ou das Diretrizes, de inadimplência ou de uso que ponha o serviço ou terceiros em risco. O usuário pode encerrar a conta a qualquer momento, conforme a seção de cancelamento.
 
 ---
 
-## 10. Contato
-Dúvidas relacionadas a estes Termos poderão ser encaminhadas pelos canais oficiais de suporte da plataforma.`
+## 10. Alterações dos Termos
+Estes Termos podem ser atualizados. Mudanças relevantes serão comunicadas pela plataforma ou pelo WhatsApp. O uso continuado após a mudança indica concordância; quem não concordar pode cancelar a assinatura.
+
+---
+
+## 11. Lei Aplicável e Foro
+Estes Termos seguem as leis do Brasil. Fica eleito o foro da comarca de **Recife, Pernambuco**, ressalvado o foro do domicílio do consumidor quando a lei assim determinar.
+
+---
+
+## 12. Contato
+Dúvidas sobre estes Termos podem ser enviadas pelo WhatsApp de suporte: [(11) 92192-3978](https://wa.me/5511921923978).
+`
 
 const compiledMarkdown = marked(markdownContent)
 </script>
@@ -191,6 +206,51 @@ const compiledMarkdown = marked(markdownContent)
 :deep(strong) {
   font-weight: 600;
   color: #0f172a;
+}
+
+
+:deep(h3) {
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+:deep(ol) {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: #475569;
+}
+
+:deep(a) {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+:deep(table) {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+:deep(th),
+:deep(td) {
+  border: 1px solid #e2e8f0;
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  color: #475569;
+}
+
+:deep(th) {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 600;
 }
 
 /* CSS removed as it is now in AppFooter */

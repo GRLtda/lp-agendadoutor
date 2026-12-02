@@ -5,7 +5,7 @@ import AppFooter from '@/components/global/AppFooter.vue'
 
 const markdownContent = `# Informações sobre a LGPD  
 **Agenda Doutor**  
-Última atualização: 20 de dezembro de 2025
+Última atualização: 2 de dezembro de 2026
 
 ---
 
@@ -15,8 +15,9 @@ O Agenda Doutor atua em conformidade com a **Lei Geral de Proteção de Dados (L
 ---
 
 ## 2. Papéis no Tratamento de Dados
-- **Controlador**: Agenda Doutor, em relação aos dados de usuários da plataforma.
-- **Operador**: Agenda Doutor, em relação aos dados inseridos por clínicas sobre pacientes e terceiros.
+- **Controlador**: a clínica contratante, em relação aos dados de pacientes e terceiros que insere na plataforma. Pedidos de pacientes devem ser feitos primeiro à clínica.
+- **Operador**: Agenda Doutor, em relação a esses dados, que são tratados apenas para prestar o serviço.
+- **Controlador**: Agenda Doutor, em relação aos dados dos próprios usuários da plataforma (login, contato e cobrança).
 
 ---
 
@@ -71,13 +72,18 @@ Nos termos da LGPD, o titular poderá solicitar:
 
 ---
 
-## 9. Atualizações
+## 9. Retenção e WhatsApp
+Os dados da clínica não são excluídos quando a assinatura é cancelada, e a exclusão pode ser solicitada, ressalvadas as obrigações legais de guarda. Os registros de mensagens de WhatsApp enviadas são mantidos por 1 mês. A clínica deve ter autorização dos pacientes para contatá-los por WhatsApp. Veja as [Diretrizes do Software](/diretrizes).
+
+---
+
+## 10. Atualizações
 Este documento poderá ser atualizado para refletir mudanças legais ou operacionais.
 
 ---
 
-## 10. Contato
-Solicitações relacionadas à LGPD poderão ser realizadas pelos canais oficiais da plataforma.
+## 11. Contato
+Solicitações relacionadas à LGPD podem ser feitas pelo WhatsApp de suporte: [(11) 92192-3978](https://wa.me/5511921923978).
 `
 
 const compiledMarkdown = marked(markdownContent)
