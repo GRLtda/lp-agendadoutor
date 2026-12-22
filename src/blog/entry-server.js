@@ -2,6 +2,7 @@ import { renderToString } from "vue/server-renderer";
 import { renderSSRHead } from "@unhead/vue/server";
 import { createApp } from "../main";
 export { BLOG_API_ORIGIN as defaultBlogApiOrigin } from "./data";
+export { blogList } from "./data";
 
 const escape = (value) =>
   String(value).replace(

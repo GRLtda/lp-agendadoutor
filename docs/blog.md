@@ -11,7 +11,7 @@ publicações reais. Header e footer compartilhados também oferecem acesso ao b
 
 ## Renderização e SEO
 
-O conteúdo vem de `/v1/blog/posts` e `/v1/blog/posts/:slug`. A API fornece
+O conteúdo vem de `/v2/blog/posts` e `/v2/blog/posts/:slug` (publicar a API com a v2 antes desta landing). A API fornece
 Markdown renderizado com sanitização, autoria, fontes, imagens e metadados.
 Não existe outro header/footer em um template HTML da API.
 

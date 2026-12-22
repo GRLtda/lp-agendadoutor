@@ -14,6 +14,11 @@ export function blogQuery(query, changes = {}) {
   }
   return `/blog${params.size ? `?${params}` : ""}`;
 }
+// A v2 devolve { data: { items, pagination, categories, tags } }; as telas usam a lista plana.
+export function blogList(body) {
+  const { items = [], pagination = {}, ...rest } = body?.data || {};
+  return { ...rest, ...pagination, data: items };
+}
 export async function loadBlogPage(
   path,
   query,
@@ -22,7 +27,7 @@ export async function loadBlogPage(
 ) {
   const slug = path.replace(/^\/blog\/?/, "");
   const url = new URL(
-    slug ? `/v1/blog/posts/${encodeURIComponent(slug)}` : "/v1/blog/posts",
+    slug ? `/v2/blog/posts/${encodeURIComponent(slug)}` : "/v2/blog/posts",
     apiOrigin || window.location.origin,
   );
   if (!slug)
@@ -33,11 +38,11 @@ export async function loadBlogPage(
   const response = await fetch(url, { signal });
   if (!response.ok)
     return { kind: "error", status: response.status === 404 ? 404 : 503 };
-  const data = await response.json();
-  if (!slug && data.page > data.pages) return { kind: "error", status: 404 };
-  return slug
-    ? { kind: "article", post: data.data }
-    : { kind: "index", result: data };
+  const body = await response.json();
+  if (slug) return { kind: "article", post: body.data };
+  const data = blogList(body);
+  if (data.page > data.pages) return { kind: "error", status: 404 };
+  return { kind: "index", result: data };
 }
 export function blogHead(page, query = {}) {
   const post = page?.post;

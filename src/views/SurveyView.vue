@@ -14,6 +14,7 @@ const formData = ref({
 
 const roles = ['Recepcionista', 'Médica', 'Dono']
 const isSubmitting = ref(false)
+const submitError = ref('')
 const submitted = ref(false)
 
 const submitSurvey = async () => {
@@ -23,9 +24,10 @@ const submitSurvey = async () => {
   if (npsScore === null) return
 
   isSubmitting.value = true
+  submitError.value = ''
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || 'https://api.agendadoutor.com' // Ajuste conforme seu ambiente
-    const response = await fetch(`${apiUrl}/v1/surveys`, {
+    const apiUrl = (import.meta.env.VITE_API_URL || 'https://api.agendadoutor.com').replace(/\/$/, '').replace(/\/v[12]$/, '')
+    const response = await fetch(`${apiUrl}/v2/surveys`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -37,11 +39,14 @@ const submitSurvey = async () => {
         submitted.value = true
         window.scrollTo({ top: 0, behavior: 'smooth' })
     } else {
-        alert("Ocorreu um erro ao enviar a avaliação.")
+        // A API diz o motivo (campo inválido ou muitas tentativas).
+        const failure = (await response.json().catch(() => null))?.error
+        submitError.value = failure?.details?.fields?.map((item) => item.message).join(' ')
+          || failure?.message || 'Não foi possível enviar a avaliação. Tente de novo em instantes.'
     }
   } catch (err) {
     console.error(err)
-    alert("Erro de conexão ao enviar a avaliação.")
+    submitError.value = 'Sem conexão. Confira a internet e envie de novo.'
   } finally {
     isSubmitting.value = false
   }
@@ -215,6 +220,7 @@ const submitSurvey = async () => {
 
         <!-- Submit -->
         <div class="form-actions">
+          <p v-if="submitError" class="submit-error" role="alert">{{ submitError }}</p>
           <button 
             type="submit" 
             :disabled="isSubmitting"
@@ -235,6 +241,7 @@ const submitSurvey = async () => {
 </template>
 
 <style scoped>
+.submit-error { margin: 0 0 12px; color: #b42318; font-size: 0.875rem; text-align: center; }
 /* Anonymous Toggle */
 .anonymous-toggle-container {
   background-color: #f8fafc;

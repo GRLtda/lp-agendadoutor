@@ -10,8 +10,8 @@ depois dos dias grátis. Pensada primeiro para celular.
 - O link divulgado é `agendadoutor.com/evento/<código>`, com o código da campanha criada em **Admin → Campanhas** ([painel](../../crm-clinica-admin/docs/CAMPANHAS.md)).
 - Não existe campanha padrão. `/evento` sem código volta para a home: no navegador pelo `beforeEnter` da rota e, em produção, por um redirecionamento temporário na `vercel.json`.
 - Depois de montar, a página:
-  1. registra o acesso (`POST /auth/signup-campaigns/<código>/visit`, com marcador de visitante único no `localStorage`);
-  2. consulta a campanha (`GET /auth/signup-campaigns/<código>`) e aplica o **nome do evento** (mostrado no ingresso), os **dias grátis** e o **prazo** reais. Até a resposta chegar, o ingresso fica sem nome de evento.
+  1. registra o acesso (`POST /v2/auth/signup-campaigns/<código>/visit`, com marcador de visitante único no `localStorage`);
+  2. consulta a campanha (`GET /v2/auth/signup-campaigns/<código>`) e aplica o **nome do evento** (mostrado no ingresso), os **dias grátis** e o **prazo** reais. Até a resposta chegar, o ingresso fica sem nome de evento.
 - Todos os CTAs levam a `${VITE_APP_URL}/register?campanha=<código>`. O cadastro grava a campanha e o checkout do onboarding cria a assinatura com teste na Stripe. Mudar o nome do parâmetro `campanha` quebra o benefício. Fluxo completo: [Assinatura e teste gratuito](../../api-clinic/docs/ASSINATURA_E_TRIAL.md#campanha-de-autocadastro-com-teste-na-stripe).
 - Estados da oferta:
 

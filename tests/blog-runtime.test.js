@@ -14,11 +14,8 @@ test("blog SSR uses the existing LP API configuration without an extra environme
   globalThis.fetch = async (url) => {
     upstream = new URL(url);
     return Response.json({
-      data: [],
-      page: 1,
-      pages: 1,
-      total: 0,
-      categories: [],
+      success: true,
+      data: { items: [], pagination: { page: 1, pages: 1, total: 0 }, categories: [], tags: [] },
     });
   };
   const response = () => ({
@@ -44,7 +41,7 @@ test("blog SSR uses the existing LP API configuration without an extra environme
     await handler({ method: "GET", query: {}, headers: {} }, res);
     assert.equal(res.statusCode, 200);
     assert.equal(upstream.origin, new URL(defaultBlogApiOrigin).origin);
-    assert.equal(upstream.pathname, "/v1/blog/posts");
+    assert.equal(upstream.pathname, "/v2/blog/posts");
     assert.match(res.body, /landing-header/);
     assert.match(res.body, /landing-footer/);
     process.env.BLOG_API_ORIGIN = "https://override.example.test";

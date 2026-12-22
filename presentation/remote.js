@@ -1,7 +1,7 @@
 const encoder = new TextEncoder()
 const decoder = new TextDecoder()
 const hex = bytes => Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('')
-const endpoint = (import.meta.env.VITE_API_URL || 'https://apiclinic.squareweb.app').replace(/\/$/, '').replace(/\/v1$/, '') + '/presentation/pdn'
+const endpoint = (import.meta.env.VITE_API_URL || 'https://apiclinic.squareweb.app').replace(/\/$/, '').replace(/\/v[12]$/, '') + '/v2/presentation/pdn'
 
 export function createSecret() {
   return hex(crypto.getRandomValues(new Uint8Array(32)))
@@ -45,7 +45,7 @@ export async function connectRemote(secret, onMessage, onConnection) {
   async function poll() {
     try {
       const response = await request({ method: 'GET' })
-      const result = await response.json()
+      const result = (await response.json()).data
       since = result.now - 2000
       for (const packet of result.packets) {
         try {

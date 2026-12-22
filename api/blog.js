@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import {
   renderBlog,
   defaultBlogApiOrigin,
+  blogList,
 } from "../dist/server/entry-server.js";
 
 let manifest;
@@ -37,8 +38,8 @@ export default async function handler(req, res) {
       asset
         ? `/blog/${path}`
         : path
-          ? `/v1/blog/posts/${path}`
-          : "/v1/blog/posts",
+          ? `/v2/blog/posts/${path}`
+          : "/v2/blog/posts",
       upstreamOrigin,
     );
     if (!asset) url.search = params.toString();
@@ -70,9 +71,10 @@ export default async function handler(req, res) {
     if (!response.ok)
       page = { kind: "error", status: response.status === 404 ? 404 : 503 };
     else {
-      const data = await response.json();
+      const body = await response.json();
+      const data = path ? null : blogList(body);
       page = path
-        ? { kind: "article", post: data.data }
+        ? { kind: "article", post: body.data }
         : data.page > data.pages
           ? { kind: "error", status: 404 }
           : { kind: "index", result: data };

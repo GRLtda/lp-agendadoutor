@@ -13,7 +13,7 @@ const DEFAULT_APP_URL = 'http://localhost:5173'
 const DEFAULT_API_URL = 'http://localhost:3001'
 const VISIT_STORAGE_PREFIX = 'ad_campaign_visit:'
 
-const apiUrl = () => (import.meta.env.VITE_API_URL || DEFAULT_API_URL).replace(/\/$/, '')
+const apiUrl = () => (import.meta.env.VITE_API_URL || DEFAULT_API_URL).replace(/\/$/, '').replace(/\/v[12]$/, '') + '/v2'
 
 export function appRegisterUrl() {
   return `${import.meta.env.VITE_APP_URL || DEFAULT_APP_URL}/register`
