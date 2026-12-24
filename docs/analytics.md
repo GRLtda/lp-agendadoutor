@@ -10,9 +10,15 @@ A configuração básica está no [README](../README.md#configuracao). Todo o ra
 | Variável | Uso |
 | --- | --- |
 | `VITE_CLARITY_PROJECT_ID` | Projeto do Clarity. Vazio desliga o Clarity. |
-| `VITE_GA_MEASUREMENT_ID` | ID de medição do GA4 (`G-...`). Vazio desliga o GA4. **Hoje está vazio.** |
+| `VITE_GA_MEASUREMENT_ID` | ID de medição do GA4 (`G-...`). Vazio desliga o GA4. Aponta para a propriedade **Agenda Doutor - Site**. |
 | `VITE_ANALYTICS_ALLOWED_HOSTS` | Domínios permitidos. Precisa conter `www.agendadoutor.com`. |
 | `VITE_ANALYTICS_ALLOW_BOTS` | `false` ignora robôs e navegadores automatizados. |
+
+## Propriedade no Google Analytics
+
+Conta **Agenda Doutor**, propriedade **Agenda Doutor - Site**, fluxo `https://www.agendadoutor.com`, fuso de São Paulo e moeda em real. A propriedade `fcm-agenda-doutor`, na mesma conta, é do Firebase do aplicativo e não recebe dados do site.
+
+A **Métrica otimizada** do fluxo fica **desligada**: ela coletaria o texto pesquisado (`q`) e contaria de novo as mudanças de página, que o site já envia.
 
 ## Eventos do blog
 
