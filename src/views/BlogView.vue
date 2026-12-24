@@ -6,14 +6,25 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Check,
+  Link2,
   Search,
-  Share2,
 } from "lucide-vue-next";
 import AppHeader from "@/components/global/AppHeader.vue";
 import AppFooter from "@/components/global/AppFooter.vue";
 import AppButton from "@/components/global/AppButton.vue";
 import BlogCard from "@/components/blog/BlogCard.vue";
-import { BLOG_ORIGIN, blogHead, blogQuery, loadBlogPage } from "@/blog/data";
+import logoLinkedin from "@/assets/logo_linkedin.svg";
+import logoWhatsapp from "@/assets/logo_whatsapp.svg";
+import { useActiveHeading } from "@/blog/activeHeading";
+import {
+  BLOG_ORIGIN,
+  accessibleHtml,
+  blogHead,
+  blogQuery,
+  loadBlogPage,
+  sourceHost,
+} from "@/blog/data";
 import { postParams, useBlogEngagement } from "@/blog/engagement";
 import { trackEvent } from "@/services/behaviorAnalytics";
 import "@/assets/css/blog.css";
@@ -27,7 +38,14 @@ const error = ref("");
 const search = ref(String(route.query.q || ""));
 const post = computed(() => page.value?.post);
 const result = computed(() => page.value?.result);
+const contentHtml = computed(() => accessibleHtml(post.value?.contentHtml));
+const toc = computed(() =>
+  (post.value?.headings || []).filter((item) => item.level === 2),
+);
+const activeHeading = useActiveHeading(toc);
 const copied = ref(false);
+const copyMessage = ref("");
+let copyTimer;
 let controller,
   revision = 0;
 const date = (value) =>
@@ -63,6 +81,7 @@ if (!page.value && !import.meta.env.SSR) load();
 // Sem a âncora: clicar no sumário não recarrega o artigo.
 watch(() => route.fullPath.split("#")[0], load);
 onBeforeUnmount(() => {
+  clearTimeout(copyTimer);
   ++revision;
   controller?.abort();
 });
@@ -77,17 +96,30 @@ async function copyLink() {
       `${BLOG_ORIGIN}/blog/${post.value.slug}`,
     );
     copied.value = true;
+    copyMessage.value = "Link copiado.";
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      copied.value = false;
+      copyMessage.value = "";
+    }, 4000);
     trackEvent("blog_share", { ...postParams(post.value), method: "copy_link" });
   } catch {
-    error.value =
-      "Não foi possível copiar o link. Você pode copiar o endereço na barra do navegador.";
+    copyMessage.value =
+      "Não foi possível copiar o link porque o navegador bloqueou a cópia. Você pode copiar o endereço na barra do navegador.";
   }
 }
 </script>
 <template>
   <div class="landing-page ad-blog-page">
+    <a class="ad-blog-skip" href="#blog-conteudo">Pular para o conteúdo</a>
     <AppHeader />
-    <main id="blog-conteudo" class="ad-blog-container" :aria-busy="loading">
+    <div v-if="post" class="ad-blog-progress" aria-hidden="true"></div>
+    <main
+      id="blog-conteudo"
+      class="ad-blog-container"
+      tabindex="-1"
+      :aria-busy="loading"
+    >
       <div v-if="error" role="alert" class="ad-blog-notice">
         {{ error }}
         <AppButton variant="outline" @click="load">Tentar novamente</AppButton>
@@ -175,7 +207,7 @@ async function copyLink() {
               type="search"
               maxlength="120"
               placeholder="Pesquisar no blog"
-            /><AppButton type="submit" variant="outline" aria-label="Pesquisar"
+            /><AppButton type="submit" variant="outline" size="lg" aria-label="Pesquisar"
               ><Search :size="18"
             /></AppButton>
           </form>
@@ -198,6 +230,11 @@ async function copyLink() {
                   sort: route.query.sort === 'oldest' ? '' : 'oldest',
                   page: 1,
                 })
+              "
+              :aria-label="
+                route.query.sort === 'oldest'
+                  ? 'Mais antigos primeiro. Mudar para mais recentes primeiro'
+                  : 'Mais recentes primeiro. Mudar para mais antigos primeiro'
               "
               >{{
                 route.query.sort === "oldest"
@@ -266,22 +303,37 @@ async function copyLink() {
         </nav>
       </template>
       <template v-else-if="post">
-        <nav class="ad-blog-breadcrumb" aria-label="Caminho">
-          <a href="/blog" data-track-event="blog_breadcrumb_click" data-track-label="Blog">Blog</a><span>/</span
-          ><a :href="blogQuery({ category: post.category })" data-track-event="blog_breadcrumb_click" :data-track-label="post.category">{{
-            post.category
-          }}</a>
+        <nav class="ad-blog-breadcrumb" aria-label="Você está em">
+          <ol>
+            <li>
+              <a
+                href="/blog"
+                data-track-event="blog_breadcrumb_click"
+                data-track-label="Blog"
+                >Blog</a
+              >
+            </li>
+            <li>
+              <a
+                :href="blogQuery({ category: post.category })"
+                data-track-event="blog_breadcrumb_click"
+                :data-track-label="post.category"
+                >{{ post.category }}</a
+              >
+            </li>
+          </ol>
         </nav>
-        <article>
+        <article aria-labelledby="ad-blog-title">
           <header class="ad-blog-article-heading">
-            <span class="ad-blog-kicker">{{ post.category }}</span>
-            <h1>{{ post.title }}</h1>
+            <h1 id="ad-blog-title">{{ post.title }}</h1>
             <p>{{ post.excerpt }}</p>
             <div class="ad-blog-meta">
               <span>Por {{ post.author?.name }}</span
+              ><span aria-hidden="true">·</span
               ><time :datetime="post.publishedAt">{{
                 date(post.publishedAt)
               }}</time
+              ><span aria-hidden="true">·</span
               ><span>{{ post.readingMinutes }} min de leitura</span>
             </div>
           </header>
@@ -298,86 +350,138 @@ async function copyLink() {
             </figcaption>
           </figure>
           <div class="ad-blog-article-layout">
-            <div class="ad-blog-prose" v-html="post.contentHtml" />
-            <aside v-if="post.headings?.length" class="ad-blog-toc">
-              <h2>Neste artigo</h2>
-              <a
-                v-for="heading in post.headings.filter(
-                  (item) => item.level === 2,
-                )"
-                :key="heading.id"
-                :href="`#${heading.id}`"
-                data-track-event="blog_toc_click"
-                :data-track-label="heading.text"
-                >{{ heading.text }}</a
-              >
-            </aside>
-          </div>
-          <div class="ad-blog-article-end">
-            <section v-if="post.sources?.length">
-              <h2>Fontes e referências</h2>
-              <ul>
-                <li v-for="source in post.sources" :key="source.url">
-                  <a :href="source.url" rel="noopener noreferrer" data-track-event="blog_source_click" :data-track-label="source.title">{{
-                    source.title
-                  }}</a>
+            <nav
+              v-if="toc.length"
+              class="ad-blog-toc"
+              aria-labelledby="ad-blog-toc-title"
+            >
+              <h2 id="ad-blog-toc-title">Neste artigo</h2>
+              <ol>
+                <li v-for="heading in toc" :key="heading.id">
+                  <a
+                    :href="`#${heading.id}`"
+                    :aria-current="
+                      activeHeading === heading.id ? 'location' : undefined
+                    "
+                    data-track-event="blog_toc_click"
+                    :data-track-label="heading.text"
+                    >{{ heading.text }}</a
+                  >
                 </li>
-              </ul>
-            </section>
-            <nav class="ad-blog-tags" aria-label="Tags">
-              <a v-for="tag in post.tags" :key="tag" :href="blogQuery({ tag })" data-track-event="blog_tag_click" :data-track-label="tag"
-                >#{{ tag }}</a
-              >
+              </ol>
             </nav>
-            <aside class="ad-blog-author">
-              <strong>{{ post.author?.name }}</strong>
-              <p v-if="post.author?.bio">{{ post.author.bio }}</p>
-              <a
-                v-if="post.author?.url"
-                :href="post.author.url"
-                rel="noopener noreferrer"
-                data-track-event="blog_author_click"
-                :data-track-label="post.author.name"
-                >Sobre o autor</a
-              >
-            </aside>
-            <p class="ad-blog-disclaimer">
-              Conteúdo informativo. Não substitui avaliação, diagnóstico ou
-              orientação de um profissional de saúde.
-            </p>
-            <nav class="ad-blog-share" aria-label="Compartilhar">
-              <AppButton variant="outline" @click="copyLink"
-                ><Share2 :size="16" />{{
-                  copied ? "Link copiado" : "Copiar link"
-                }}</AppButton
-              ><AppButton
-                :href="`https://wa.me/?text=${encodeURIComponent(`${post.title} ${BLOG_ORIGIN}/blog/${post.slug}`)}`"
-                variant="outline"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-track-event="blog_share"
-                data-track-label="whatsapp"
-                >WhatsApp</AppButton
-              ><AppButton
-                :href="`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${BLOG_ORIGIN}/blog/${post.slug}`)}`"
-                variant="outline"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-track-event="blog_share"
-                data-track-label="linkedin"
-                >LinkedIn</AppButton
-              >
-            </nav>
+            <div class="ad-blog-main">
+              <div class="ad-blog-prose" v-html="contentHtml" />
+              <div class="ad-blog-article-end">
+                <section
+                  v-if="post.sources?.length"
+                  class="ad-blog-sources"
+                  aria-labelledby="ad-blog-sources-title"
+                >
+                  <h2 id="ad-blog-sources-title">Fontes e referências</h2>
+                  <ol>
+                    <li v-for="source in post.sources" :key="source.url">
+                      <a
+                        :href="source.url"
+                        rel="noopener noreferrer"
+                        data-track-event="blog_source_click"
+                        :data-track-label="source.title"
+                        >{{ source.title }}</a
+                      >
+                      <span class="ad-blog-source-host">{{
+                        sourceHost(source.url)
+                      }}</span>
+                    </li>
+                  </ol>
+                </section>
+                <nav
+                  v-if="post.tags?.length"
+                  class="ad-blog-tags"
+                  aria-label="Tags do artigo"
+                >
+                  <a
+                    v-for="tag in post.tags"
+                    :key="tag"
+                    :href="blogQuery({ tag })"
+                    data-track-event="blog_tag_click"
+                    :data-track-label="tag"
+                    >#{{ tag }}</a
+                  >
+                </nav>
+                <section class="ad-blog-author" aria-label="Autoria">
+                  <strong>{{ post.author?.name }}</strong>
+                  <p v-if="post.author?.bio">{{ post.author.bio }}</p>
+                  <a
+                    v-if="post.author?.url"
+                    :href="post.author.url"
+                    rel="noopener noreferrer"
+                    data-track-event="blog_author_click"
+                    :data-track-label="post.author.name"
+                    >Sobre o autor</a
+                  >
+                </section>
+                <p class="ad-blog-disclaimer">
+                  Conteúdo informativo. Não substitui avaliação, diagnóstico ou
+                  orientação de um profissional de saúde.
+                </p>
+                <section
+                  class="ad-blog-share"
+                  aria-labelledby="ad-blog-share-title"
+                >
+                  <h2 id="ad-blog-share-title">Compartilhar artigo</h2>
+                  <div>
+                    <AppButton variant="outline" @click="copyLink"
+                      ><component
+                        :is="copied ? Check : Link2"
+                        :size="18"
+                      />{{ copied ? "Link copiado" : "Copiar link" }}</AppButton
+                    ><AppButton
+                      :href="`https://wa.me/?text=${encodeURIComponent(`${post.title} ${BLOG_ORIGIN}/blog/${post.slug}`)}`"
+                      variant="outline"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track-event="blog_share"
+                      data-track-label="whatsapp"
+                      ><img :src="logoWhatsapp" alt="" width="18" height="18" />WhatsApp<span
+                        class="ad-blog-sr"
+                      >
+                        (abre em nova aba)</span
+                      ></AppButton
+                    ><AppButton
+                      :href="`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${BLOG_ORIGIN}/blog/${post.slug}`)}`"
+                      variant="outline"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track-event="blog_share"
+                      data-track-label="linkedin"
+                      ><img :src="logoLinkedin" alt="" width="18" height="18" />LinkedIn<span
+                        class="ad-blog-sr"
+                      >
+                        (abre em nova aba)</span
+                      ></AppButton
+                    >
+                  </div>
+                  <p class="ad-blog-share-status" role="status">
+                    {{ copyMessage }}
+                  </p>
+                </section>
+              </div>
+            </div>
           </div>
         </article>
-        <section v-if="post.related?.length" class="ad-blog-related">
-          <h2>Continue a leitura</h2>
+        <section
+          v-if="post.related?.length"
+          class="ad-blog-related"
+          aria-labelledby="ad-blog-related-title"
+        >
+          <h2 id="ad-blog-related-title">Continue a leitura</h2>
           <div class="ad-blog-grid">
             <BlogCard
               v-for="(article, index) in post.related"
               :key="article._id"
               :post="article"
               :position="index + 1"
+              heading="h3"
               event="blog_related_click"
             />
           </div>

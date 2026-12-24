@@ -77,7 +77,7 @@ onUnmounted(() => {
           </router-link>
         </div>
 
-        <nav class="desktop-nav">
+        <nav class="desktop-nav" aria-label="Menu principal">
           <a href="/#funcionalidades" data-track-click="header_menu_funcionalidades" @click.prevent="scrollToSection('funcionalidades')">Funcionalidades</a>
           <a href="/#beneficios" data-track-click="header_menu_beneficios" @click.prevent="scrollToSection('beneficios')">Benefícios</a>
           <a href="/#faq" data-track-click="header_menu_faq" @click.prevent="scrollToSection('faq')">FAQ</a>
@@ -108,7 +108,7 @@ onUnmounted(() => {
 
       <!-- Mobile Menu -->
       <div v-if="isMobileMenuOpen" id="mobile-navigation" class="mobile-menu">
-        <nav>
+        <nav aria-label="Menu principal">
           <a href="/#funcionalidades" data-track-click="mobile_menu_funcionalidades" @click.prevent="scrollToSection('funcionalidades')">Funcionalidades</a>
           <a href="/#beneficios" data-track-click="mobile_menu_beneficios" @click.prevent="scrollToSection('beneficios')">Benefícios</a>
           <a href="/#faq" data-track-click="mobile_menu_faq" @click.prevent="scrollToSection('faq')">FAQ</a>

@@ -9,6 +9,34 @@ sempre claro, inclusive quando o sistema operacional prefere tema escuro.
 `HomeBlog.vue` adiciona uma seção de artigos à home, com link e até três
 publicações reais. Header e footer compartilhados também oferecem acesso ao blog.
 
+## Layout e leitura do artigo
+
+- **Uma linha só à esquerda.** Caminho, título, capa, texto, fontes, tags, autoria, compartilhamento,
+  relacionados e chamada final começam na mesma linha da logo. O texto tem até 720px, e o sumário fica
+  na ponta direita. Não centralize um bloco sozinho (`margin: auto`): foi isso que desalinhou a página.
+- **Sumário** (`src/blog/activeHeading.js`): acompanha a rolagem e destaca o trecho em leitura. Até
+  1000px, vira um quadro antes do texto.
+- **Barra de progresso** no topo, só com CSS. Não aparece em navegador sem suporte nem para quem pede
+  menos movimento.
+- **Fontes e referências** são uma lista numerada, com o site de origem abaixo de cada título.
+- **Compartilhar:** os três botões têm ícone. O resultado da cópia aparece abaixo deles.
+- **Negrito e itálico** são devolvidos em `blog.css`, porque `normalize.css` os remove do site.
+- A versão impressa sai sem menu, sumário e chamadas.
+
+## Acessibilidade
+
+- Link "Pular para o conteúdo", foco visível em links e busca, e regiões com nome.
+- Um `h1` por página. `BlogCard` recebe `heading="h3"` dentro de uma seção que já tem `h2`.
+- "Ler artigo" leva o título no nome lido pelo leitor de tela.
+- `accessibleHtml` (`src/blog/data.js`) ajusta o HTML da API: a caixa de checklist vira desenho e a
+  tabela rola em uma área focável.
+- O `BlogPosting` declara os recursos de acessibilidade do artigo (`accessibilityFeature` e afins).
+
+## Ícone da aba
+
+O blog monta o próprio `<head>` em `src/blog/entry-server.js` e usa `/logo_brand.svg`, como o restante
+do site e o aplicativo. Os PNGs `favicon-*` são a reserva, gerados desse SVG com fundo transparente.
+
 ## Renderização e SEO
 
 O conteúdo vem de `/v2/blog/posts` e `/v2/blog/posts/:slug` (publicar a API com a v2 antes desta landing). A API fornece

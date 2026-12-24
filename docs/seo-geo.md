@@ -12,6 +12,18 @@ A fonte pública de identificação do Agenda Doutor é a landing page em https:
 - `public/sitemap.xml` lista as páginas públicas; questionário e rotas de acesso ao app ficam fora dele.
 - `public/llms.txt` resume identidade, recursos, fontes oficiais e o blog (lista, RSS e sitemap). É um arquivo auxiliar, sem garantia de adoção pelas plataformas e sem substituir HTML ou sitemap.
 
+## Imagem de compartilhamento
+
+`public/og-image.jpg` (1200x630) aparece quando alguém compartilha a home, as páginas do site ou a lista do blog. Artigo com capa usa a própria capa. Endereço, tamanho e descrição ficam em `src/seo/social.js`, usado por `src/App.vue` e `src/blog/data.js`. `logo_brand.png` continua como logo da empresa nos dados estruturados.
+
+A arte é `scripts/og-image.html`, no estilo da capa da apresentação PDN, com a foto do login do aplicativo (`scripts/og-clinica.webp`, cópia de `crm-clinica/src/assets/clinic1.webp`) desfocada sob o degradê azul. Mantenha a logo e o texto no quadrado central, porque alguns aplicativos cortam as laterais, e use só dados fictícios: nunca um print com dados de clínica ou paciente. Para gerar de novo, com o Chrome instalado:
+
+```powershell
+node scripts/og-image.mjs
+```
+
+Os aplicativos guardam a imagem antiga por um tempo. Para renovar, use o [Sharing Debugger da Meta](https://developers.facebook.com/tools/debug/) e o [Post Inspector do LinkedIn](https://www.linkedin.com/post-inspector/).
+
 ## Validação e publicação
 
 Execute `npm run build` e confira em `dist/index.html` a descrição, canonical e JSON-LD. Verifique também as páginas legais e de atualizações. `dist/questionario/index.html` deve manter noindex e não conter JSON-LD. As perguntas do FAQ devem coincidir com as respostas estruturadas (10 botões `.faq-q` e 10 `Question`). A home tem um único `h1`; as telas demonstrativas das funcionalidades são criadas só no cliente, mas o texto de cada capítulo está no HTML gerado.

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import handler from "../api/blog.js";
 import { readFileSync } from "node:fs";
+import sharp from "sharp";
 import { defaultBlogApiOrigin, renderBlog } from "../dist/server/entry-server.js";
 
 test("blog SSR uses the existing LP API configuration without an extra environment variable", async () => {
@@ -96,4 +97,64 @@ test("artigo expõe SEO/GEO completo e links rastreáveis no HTML inicial", asyn
   assert.match(html, /"@type":"Person","name":"Dra\. Ana"/);
   const team = await renderBlog("/blog/teste", { kind: "article", post: { ...post, author: { name: "Equipe Editorial do Agenda Doutor" } } }, manifest);
   assert.match(team, /"@type":"Organization","name":"Equipe Editorial/);
+});
+
+test("artigo é navegável por leitor de tela e usa só a marca na aba", async () => {
+  const manifest = JSON.parse(
+    readFileSync(new URL("../dist/.vite/manifest.json", import.meta.url), "utf8"),
+  );
+  const related = { _id: "2", slug: "outro", title: "Outro artigo", excerpt: "", category: "Gestão", publishedAt: "2026-11-01T10:00:00Z", author: { name: "Dra. Ana" } };
+  const post = {
+    ...related,
+    _id: "1",
+    slug: "teste",
+    title: "Como reduzir faltas",
+    readingMinutes: 4,
+    tags: [],
+    headings: [{ id: "secao-1", text: "Primeiros passos", level: 2 }],
+    contentHtml:
+      '<h2 id="secao-1">Primeiros passos</h2><ul><li><input disabled="" type="checkbox"> Alvará</li></ul><table><tr><td>1</td></tr></table>',
+    sources: [{ title: "OMS", url: "https://www.who.int/pt" }],
+    related: [related],
+  };
+  const html = await renderBlog("/blog/teste", { kind: "article", post }, manifest);
+  const body = html.slice(html.indexOf('<div id="app">'), html.indexOf("window.__INITIAL_STATE__"));
+  assert.match(html, /<link rel="icon" href="\/logo_brand\.svg"/);
+  assert.match(body, /href="#blog-conteudo"[^>]*>Pular para o conteúdo/);
+  assert.match(body, /<main id="blog-conteudo"[^>]*tabindex="-1"/);
+  assert.equal(body.match(/<h1\b/g).length, 1);
+  // O sumário vem antes do texto, na mesma ordem em que aparece no celular.
+  assert.ok(body.indexOf('class="ad-blog-toc"') < body.indexOf('class="ad-blog-prose"'));
+  assert.doesNotMatch(body, /type="checkbox"/);
+  assert.match(body, /class="ad-blog-check" aria-hidden="true"/);
+  assert.match(body, /role="region" aria-label="Tabela" tabindex="0"><table>/);
+  assert.match(body, /<h3 class="ad-blog-card-title"/);
+  assert.match(body, /aria-label="Ler artigo: Outro artigo"/);
+  assert.match(body, /class="ad-blog-source-host"[^>]*>who\.int</);
+  assert.match(html, /"accessibilityFeature":\[[^\]]*"tableOfContents"/);
+  // Todo aria-labelledby aponta para um título que existe.
+  for (const [, id] of body.matchAll(/aria-labelledby="([^"]+)"/g))
+    assert.match(body, new RegExp(`id="${id}"`));
+});
+
+test("imagem de compartilhamento tem o tamanho anunciado, na home e na lista do blog", async () => {
+  const file = readFileSync(new URL("../dist/og-image.jpg", import.meta.url));
+  const { format, width, height } = await sharp(file).metadata();
+  assert.deepEqual([format, width, height], ["jpeg", 1200, 630]);
+  assert.ok(file.length < 300_000, "o WhatsApp ignora imagens pesadas");
+  const manifest = JSON.parse(
+    readFileSync(new URL("../dist/.vite/manifest.json", import.meta.url), "utf8"),
+  );
+  const result = { data: [], page: 1, pages: 1, total: 0, categories: [], tags: [] };
+  const pages = [
+    readFileSync(new URL("../dist/index.html", import.meta.url), "utf8"),
+    await renderBlog("/blog", { kind: "index", result }, manifest),
+  ];
+  for (const html of pages) {
+    assert.equal(html.match(/property="og:image"/g).length, 1);
+    assert.match(html, /property="og:image" content="https:\/\/www\.agendadoutor\.com\/og-image\.jpg"/);
+    assert.match(html, /property="og:image:width" content="1200"/);
+    assert.match(html, /property="og:image:height" content="630"/);
+    assert.match(html, /name="twitter:card" content="summary_large_image"/);
+  }
 });

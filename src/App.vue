@@ -1,12 +1,12 @@
 <script setup>
 import { computed, nextTick, onMounted, watch } from 'vue'
 import { productDescription, productQuestions } from './seo/product'
+import { SOCIAL_IMAGE } from './seo/social'
 import { useHead } from '@unhead/vue'
 import { RouterView, useRoute } from 'vue-router'
 import { observeSections } from './services/behaviorAnalytics'
 
 const SITE_URL = 'https://www.agendadoutor.com'
-const SOCIAL_IMAGE_URL = `${SITE_URL}/logo_brand.png`
 const route = useRoute()
 
 const organizationSchema = {
@@ -100,20 +100,21 @@ const head = computed(() => {
       { property: 'og:url', content: canonicalUrl },
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
-      { property: 'og:image', content: SOCIAL_IMAGE_URL },
-      { property: 'og:image:secure_url', content: SOCIAL_IMAGE_URL },
+      { property: 'og:image', content: SOCIAL_IMAGE.url },
+      { property: 'og:image:secure_url', content: SOCIAL_IMAGE.url },
+      // No blog, a capa do artigo tem outro tamanho: src/blog/data.js define.
       ...(!route.path.startsWith('/blog') ? [
-        { property: 'og:image:type', content: 'image/png' },
-        { property: 'og:image:width', content: '512' },
-        { property: 'og:image:height', content: '512' },
+        { property: 'og:image:type', content: SOCIAL_IMAGE.type },
+        { property: 'og:image:width', content: SOCIAL_IMAGE.width },
+        { property: 'og:image:height', content: SOCIAL_IMAGE.height },
       ] : []),
-      { property: 'og:image:alt', content: 'Logo do Agenda Doutor' },
-      { name: 'twitter:card', content: 'summary' },
+      { property: 'og:image:alt', content: SOCIAL_IMAGE.alt },
+      { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:url', content: canonicalUrl },
       { name: 'twitter:title', content: title },
       { name: 'twitter:description', content: description },
-      { name: 'twitter:image', content: SOCIAL_IMAGE_URL },
-      { name: 'twitter:image:alt', content: 'Logo do Agenda Doutor' },
+      { name: 'twitter:image', content: SOCIAL_IMAGE.url },
+      { name: 'twitter:image:alt', content: SOCIAL_IMAGE.alt },
     ],
     link: isIndexable ? [{ rel: 'canonical', href: canonicalUrl }] : [],
     script: isIndexable

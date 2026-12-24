@@ -1,3 +1,5 @@
+import { SOCIAL_IMAGE } from "../seo/social";
+
 export const BLOG_ORIGIN = "https://www.agendadoutor.com";
 // Use the LP's existing API setting. The alias remains supported for older setups.
 export const BLOG_API_ORIGIN =
@@ -44,6 +46,30 @@ export async function loadBlogPage(
   if (data.page > data.pages) return { kind: "error", status: 404 };
   return { kind: "index", result: data };
 }
+/**
+ * Ajusta o HTML da API para leitores de tela e teclado: a caixa de checklist
+ * vira só desenho (era um campo sem nome) e a tabela rola dentro de uma área
+ * focável, sem perder a semântica de tabela.
+ */
+export function accessibleHtml(html) {
+  return String(html || "")
+    .replace(
+      /<input(?![^>]*\bchecked\b)[^>]*type="checkbox"[^>]*>/g,
+      '<span class="ad-blog-check" aria-hidden="true"></span>',
+    )
+    .replace(
+      /<table>/g,
+      '<div class="ad-blog-table" role="region" aria-label="Tabela" tabindex="0"><table>',
+    )
+    .replace(/<\/table>/g, "</table></div>");
+}
+export function sourceHost(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
 const BLOG_DESCRIPTION =
   "Notícias, inovação em saúde e boas práticas para a gestão de clínicas. Acompanhe o blog do Agenda Doutor.";
 const ROBOTS_INDEX =
@@ -82,8 +108,8 @@ export function blogHead(page, query = {}) {
   const noindex =
     page?.kind === "error" ||
     Boolean(query.q || query.category || query.tag || query.sort);
-  const image = absolute(post?.coverUrl) || `${BLOG_ORIGIN}/og-image.png`;
-  const imageAlt = post?.coverAlt || "Agenda Doutor";
+  const image = absolute(post?.coverUrl) || SOCIAL_IMAGE.url;
+  const imageAlt = post?.coverUrl ? post.coverAlt : SOCIAL_IMAGE.alt;
   const blogId = `${BLOG_ORIGIN}/blog#blog`;
   const publisher = { "@id": `${BLOG_ORIGIN}/#organization` };
 
@@ -113,6 +139,17 @@ export function blogHead(page, query = {}) {
           url,
           inLanguage: "pt-BR",
           isAccessibleForFree: true,
+          accessMode: ["textual", "visual"],
+          accessModeSufficient: [
+            { "@type": "ItemList", itemListElement: ["textual"] },
+          ],
+          accessibilityFeature: [
+            "alternativeText",
+            "readingOrder",
+            "structuralNavigation",
+            ...(post.headings?.length ? ["tableOfContents"] : []),
+          ],
+          accessibilityHazard: "none",
           wordCount: wordCount(post),
           ...(post.readingMinutes
             ? { timeRequired: `PT${post.readingMinutes}M` }
@@ -205,13 +242,16 @@ export function blogHead(page, query = {}) {
         "og:url": url,
         "og:image": image,
         "og:image:secure_url": image,
-        "og:image:type": post?.coverUrl ? "image/webp" : "image/png",
+        "og:image:type": post?.coverUrl ? "image/webp" : SOCIAL_IMAGE.type,
+        ...(post?.coverUrl
+          ? {}
+          : {
+              "og:image:width": SOCIAL_IMAGE.width,
+              "og:image:height": SOCIAL_IMAGE.height,
+            }),
         "og:image:alt": imageAlt,
       }).map(([property, content]) => ({ property, content })),
-      {
-        name: "twitter:card",
-        content: post ? "summary_large_image" : "summary",
-      },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:url", content: url },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },

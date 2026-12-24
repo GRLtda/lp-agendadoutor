@@ -40,7 +40,7 @@ onMounted(async () => {
         /></AppButton>
       </header>
       <div v-if="posts.length" class="ad-blog-grid">
-        <BlogCard v-for="post in posts" :key="post._id" :post="post" />
+        <BlogCard v-for="post in posts" :key="post._id" :post="post" heading="h3" />
       </div>
     </div>
   </section>

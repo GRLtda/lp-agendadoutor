@@ -5,6 +5,8 @@ defineProps({
   post: { type: Object, required: true },
   featured: Boolean,
   position: { type: Number, default: 0 },
+  // Nível do título na página: h2 na lista, h3 dentro de uma seção com h2.
+  heading: { type: String, default: "h2" },
   event: { type: String, default: "blog_card_click" },
 });
 const formatDate = (value) =>
@@ -40,7 +42,7 @@ const formatDate = (value) =>
         :data-track-label="post.category"
         >{{ post.category }}</a
       >
-      <h2>
+      <component :is="heading" class="ad-blog-card-title">
         <a
           :href="`/blog/${post.slug}`"
           :data-track-event="event"
@@ -49,7 +51,7 @@ const formatDate = (value) =>
           :data-track-position="position"
           >{{ post.title }}</a
         >
-      </h2>
+      </component>
       <p>{{ post.excerpt }}</p>
       <div class="ad-blog-meta">
         <span>{{ post.author?.name }}</span
@@ -61,6 +63,7 @@ const formatDate = (value) =>
       <a
         class="ad-blog-read"
         :href="`/blog/${post.slug}`"
+        :aria-label="`Ler artigo: ${post.title}`"
         :data-track-event="event"
         :data-track-label="post.title"
         :data-track-slug="post.slug"
