@@ -8,7 +8,7 @@ const words = 'Pronto para ter uma rotina mais leve?'.split(' ')
 </script>
 
 <template>
-  <section class="fc" data-final-cta data-hide-sticky aria-labelledby="fc-title">
+  <section data-track-section="fechamento" class="fc" data-final-cta data-hide-sticky aria-labelledby="fc-title">
     <div class="fc-card" data-fc-card>
       <div class="fc-art" aria-hidden="true">
         <span class="fc-ring r1"></span>

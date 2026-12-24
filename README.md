@@ -17,7 +17,9 @@ Esta landing esta integrada com o Microsoft Clarity para gerar:
 5. Mantenha `VITE_ANALYTICS_ALLOW_BOTS=false` para ignorar bots/headless.
 6. Opcional: preencha `VITE_GA_MEASUREMENT_ID` para ligar o Google Analytics 4.
 
-Sem nenhum dos dois IDs, o rastreamento fica desativado. Desenvolvimento e testes tambem o desativam, mesmo com ID configurado. Consulte [metricas, eventos do blog e privacidade](docs/analytics.md).
+Sem nenhum dos dois IDs, o rastreamento fica desativado. Desenvolvimento e testes tambem o desativam, mesmo com ID configurado. Consulte [metricas, eventos e privacidade](docs/analytics.md).
+
+**Regra para devs:** use os eventos que ja existem; links ja sao medidos pelo destino, sem marcacao. Veja [Como medir algo novo](docs/analytics.md#como-medir-algo-novo-sem-mexer-no-painel) e o [AGENTS.md](AGENTS.md).
 
 ## SEO e descoberta por IA
 

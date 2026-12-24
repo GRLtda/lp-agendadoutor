@@ -124,7 +124,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section id="funcionalidades" class="ft" data-features aria-labelledby="ft-title">
+  <section data-track-section="funcionalidades" id="funcionalidades" class="ft" data-features aria-labelledby="ft-title">
     <div ref="shellEl" class="ft-shell" data-ft-shell>
       <div class="ft-ambient" aria-hidden="true"><span></span><span></span></div>
 

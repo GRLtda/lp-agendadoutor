@@ -19,7 +19,7 @@ const messages = [
 </script>
 
 <template>
-  <section class="cs" data-confirm-story aria-labelledby="cs-title">
+  <section data-track-section="confirmacao" class="cs" data-confirm-story aria-labelledby="cs-title">
     <div class="cs-inner">
       <div class="cs-copy">
         <div class="cs-text cs-problem" data-cs-problem>

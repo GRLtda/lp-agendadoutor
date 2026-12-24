@@ -5,7 +5,7 @@ defineProps({
   post: { type: Object, required: true },
   featured: Boolean,
   position: { type: Number, default: 0 },
-  event: { type: String, default: "card_click" },
+  event: { type: String, default: "blog_card_click" },
 });
 const formatDate = (value) =>
   new Intl.DateTimeFormat("pt-BR", {
@@ -18,10 +18,10 @@ const formatDate = (value) =>
     <a
       :href="`/blog/${post.slug}`"
       class="ad-blog-card-image"
-      :data-blog-event="event"
-      data-blog-label="image"
-      :data-blog-slug="post.slug"
-      :data-blog-position="position"
+      :data-track-event="event"
+      :data-track-label="post.title"
+      :data-track-slug="post.slug"
+      :data-track-position="position"
       tabindex="-1"
       aria-hidden="true"
       ><img
@@ -36,17 +36,17 @@ const formatDate = (value) =>
       <a
         class="ad-blog-category"
         :href="blogQuery({ category: post.category })"
-        data-blog-event="category_click"
-        :data-blog-label="post.category"
+        data-track-event="blog_category_click"
+        :data-track-label="post.category"
         >{{ post.category }}</a
       >
       <h2>
         <a
           :href="`/blog/${post.slug}`"
-          :data-blog-event="event"
-          data-blog-label="title"
-          :data-blog-slug="post.slug"
-          :data-blog-position="position"
+          :data-track-event="event"
+          :data-track-label="post.title"
+          :data-track-slug="post.slug"
+          :data-track-position="position"
           >{{ post.title }}</a
         >
       </h2>
@@ -61,10 +61,10 @@ const formatDate = (value) =>
       <a
         class="ad-blog-read"
         :href="`/blog/${post.slug}`"
-        :data-blog-event="event"
-        data-blog-label="read_more"
-        :data-blog-slug="post.slug"
-        :data-blog-position="position"
+        :data-track-event="event"
+        :data-track-label="post.title"
+        :data-track-slug="post.slug"
+        :data-track-position="position"
         >Ler artigo <ArrowUpRight :size="17"
       /></a>
     </div>

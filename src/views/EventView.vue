@@ -107,7 +107,7 @@ const manifesto = 'Você cuida dos pacientes. O Agenda Doutor ajuda a cuidar da 
         :serial="serial"
       />
 
-      <section class="bridge">
+      <section data-track-section="ponte" class="bridge">
         <p class="bridge-text">
           Seu tempo deveria estar com seus pacientes.<br />
           <span>Não com o que acontece em volta da consulta.</span>
@@ -116,7 +116,7 @@ const manifesto = 'Você cuida dos pacientes. O Agenda Doutor ajuda a cuidar da 
 
       <EventStory />
 
-      <section class="manifesto" aria-label="Agenda Doutor">
+      <section data-track-section="manifesto" class="manifesto" aria-label="Agenda Doutor">
         <p class="manifesto-text" data-manifesto>
           <span v-for="(w, i) in manifesto.split(' ')" :key="i" class="w">{{ w + ' ' }}</span>
         </p>
@@ -131,7 +131,7 @@ const manifesto = 'Você cuida dos pacientes. O Agenda Doutor ajuda a cuidar da 
         @expired="onExpired"
       />
 
-      <section class="faq" aria-labelledby="faq-title">
+      <section data-track-section="faq" class="faq" aria-labelledby="faq-title">
         <div class="faq-inner">
           <h2 id="faq-title" class="section-title">Perguntas frequentes</h2>
           <div class="faq-list">
@@ -140,7 +140,8 @@ const manifesto = 'Você cuida dos pacientes. O Agenda Doutor ajuda a cuidar da 
                 type="button"
                 class="faq-question"
                 :aria-expanded="item.open"
-                :data-track-click="`event_lp_faq_${index + 1}`"
+                data-track-event="faq_open"
+                :data-track-label="item.question"
                 @click="toggleFaq(index)"
               >
                 <span>{{ item.question }}</span>
@@ -159,7 +160,7 @@ const manifesto = 'Você cuida dos pacientes. O Agenda Doutor ajuda a cuidar da 
         </div>
       </section>
 
-      <section class="final" data-sticky-hide>
+      <section data-track-section="fechamento" class="final" data-sticky-hide>
         <div class="final-inner">
           <h2>Seu consultório não precisa de mais trabalho.<br /><span>Precisa de uma rotina mais inteligente.</span></h2>
           <a :href="registerUrl" class="cta-primary" data-track-click="event_lp_cta_final">
@@ -173,7 +174,7 @@ const manifesto = 'Você cuida dos pacientes. O Agenda Doutor ajuda a cuidar da 
     <AppFooter />
 
     <Transition name="sticky">
-      <div v-if="showSticky" class="sticky-cta">
+      <div v-if="showSticky" data-track-section="cta_fixo" class="sticky-cta">
         <div>
           <strong>{{ ended ? 'Conheça o Agenda Doutor' : offer }}</strong>
           <small>{{ ended ? 'Oferta encerrada' : 'Nada é cobrado hoje' }}</small>

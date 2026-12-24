@@ -4,7 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "test:blog": "node --test tests/blog-runtime.test.js tests/blog-cache.test.js tests/analytics.test.js",
+    "test": "npm run test:analytics && npm run test:blog",
+    "test:analytics": "node --test tests/analytics.test.js tests/analytics-catalog.test.js",
+    "test:blog": "node --test tests/blog-runtime.test.js tests/blog-cache.test.js",
     "dev": "vite",
     "build": "vite-ssg build && vite build --ssr src/blog/entry-server.js --outDir dist/server && vite build --config vite.presentation.config.js",
     "preview": "vite preview"

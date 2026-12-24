@@ -1,8 +1,9 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, nextTick, onMounted, watch } from 'vue'
 import { productDescription, productQuestions } from './seo/product'
 import { useHead } from '@unhead/vue'
 import { RouterView, useRoute } from 'vue-router'
+import { observeSections } from './services/behaviorAnalytics'
 
 const SITE_URL = 'https://www.agendadoutor.com'
 const SOCIAL_IMAGE_URL = `${SITE_URL}/logo_brand.png`
@@ -122,6 +123,9 @@ const head = computed(() => {
 })
 
 useHead(head)
+
+onMounted(observeSections)
+watch(() => route.path, () => nextTick(observeSections))
 </script>
 
 <template>

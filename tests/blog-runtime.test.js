@@ -88,8 +88,8 @@ test("artigo expõe SEO/GEO completo e links rastreáveis no HTML inicial", asyn
   assert.match(html, /property="article:section" content="Gestão"/);
   assert.match(html, /max-snippet:-1/);
   assert.match(html, /hreflang="x-default"/);
-  assert.match(html, /data-blog-event="source_click"/);
-  assert.match(html, /data-blog-event="cta_click"/);
+  assert.match(html, /data-track-event="blog_source_click"/);
+  assert.match(html, /data-track-section="fim_do_artigo"/);
   // Só o CSS da entrada e do blog; e o artigo não se descreve como "Blog".
   assert.doesNotMatch(html, /(Lgpd|Privacy|Terms|Survey|Event|Changelog)[A-Za-z]*-[^"]*\.css/);
   const styles = [...html.matchAll(/<link rel="stylesheet" href="\/([^"]+)"/g)].map((match) => match[1]);

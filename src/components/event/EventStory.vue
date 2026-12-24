@@ -17,7 +17,7 @@ const words = (text) => text.split(' ')
 <template>
   <div class="story" data-story>
     <!-- 01 · Confirmações -->
-    <section class="scene" data-scene aria-labelledby="scene-1-title">
+    <section data-track-section="cena_1" class="scene" data-scene aria-labelledby="scene-1-title">
       <div class="scene-tint" aria-hidden="true" data-scene-tint></div>
       <div class="scene-inner">
         <div class="scene-copy">
@@ -106,7 +106,7 @@ const words = (text) => text.split(' ')
     </section>
 
     <!-- 02 · Agenda -->
-    <section class="scene" data-scene aria-labelledby="scene-2-title">
+    <section data-track-section="cena_2" class="scene" data-scene aria-labelledby="scene-2-title">
       <div class="scene-tint" aria-hidden="true" data-scene-tint></div>
       <div class="scene-inner">
         <div class="scene-copy">
@@ -154,7 +154,7 @@ const words = (text) => text.split(' ')
     </section>
 
     <!-- 03 · Prontuário -->
-    <section class="scene" data-scene aria-labelledby="scene-3-title">
+    <section data-track-section="cena_3" class="scene" data-scene aria-labelledby="scene-3-title">
       <div class="scene-tint" aria-hidden="true" data-scene-tint></div>
       <div class="scene-inner">
         <div class="scene-copy">
@@ -199,7 +199,7 @@ const words = (text) => text.split(' ')
     </section>
 
     <!-- 04 · Financeiro -->
-    <section class="scene" data-scene aria-labelledby="scene-4-title">
+    <section data-track-section="cena_4" class="scene" data-scene aria-labelledby="scene-4-title">
       <div class="scene-tint" aria-hidden="true" data-scene-tint></div>
       <div class="scene-inner">
         <div class="scene-copy">

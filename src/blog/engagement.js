@@ -1,5 +1,5 @@
 import { onBeforeUnmount, onMounted, watch } from "vue";
-import { trackEvent } from "@/services/behaviorAnalytics";
+import { setPageContext, trackEvent } from "@/services/behaviorAnalytics";
 
 const SCROLL_STEPS = [25, 50, 75, 100];
 const TIME_STEPS = [15, 30, 60, 120, 180]; // segundos com a aba visível
@@ -21,8 +21,8 @@ export function postParams(post) {
 
 /**
  * Engajamento do blog: visualização de lista/artigo, profundidade de rolagem,
- * tempo ativo de leitura, leitura concluída e cliques marcados com
- * `data-blog-event` (+ `data-blog-label`, `data-blog-slug`).
+ * tempo ativo de leitura e leitura concluída. Os cliques são medidos pelo
+ * ouvinte único de `services/behaviorAnalytics.js`.
  * Só roda no navegador; durante o SSR todas as funções são no-op.
  */
 export function useBlogEngagement({ page, route, articleSelector = ".ad-blog-prose" }) {
@@ -79,29 +79,6 @@ export function useBlogEngagement({ page, route, articleSelector = ".ad-blog-pro
     if (activeSeconds % 5 === 0) maybeComplete();
   };
 
-  const onClick = (event) => {
-    if (!(event.target instanceof Element)) return;
-    const el = event.target.closest("[data-blog-event]");
-    if (!el) return;
-    const post = page.value?.post;
-    const href = el.getAttribute("href") || "";
-    let outbound;
-    try {
-      const url = new URL(href, window.location.href);
-      outbound = url.origin !== window.location.origin ? url.hostname : undefined;
-    } catch {
-      /* href relativo inválido */
-    }
-    trackEvent(`blog_${el.dataset.blogEvent}`, {
-      ...postParams(post),
-      link_label: el.dataset.blogLabel,
-      target_slug: el.dataset.blogSlug,
-      link_domain: outbound,
-      list_position: el.dataset.blogPosition,
-      source_page: page.value?.kind,
-    });
-  };
-
   const onSubmit = (event) => {
     const form = event.target;
     if (!(form instanceof Element) || !form.matches("[data-blog-search]")) return;
@@ -128,6 +105,8 @@ export function useBlogEngagement({ page, route, articleSelector = ".ad-blog-pro
     if (key === viewKey) return;
     viewKey = key;
     reset();
+    // Todo clique nesta página leva o artigo junto, inclusive os do menu.
+    setPageContext(postParams(current.post));
     if (current.kind === "article")
       trackEvent("blog_post_view", postParams(current.post));
     else
@@ -146,7 +125,6 @@ export function useBlogEngagement({ page, route, articleSelector = ".ad-blog-pro
     reset();
     trackView();
     window.addEventListener("scroll", onScroll, { passive: true });
-    document.addEventListener("click", onClick, { capture: true });
     document.addEventListener("submit", onSubmit, { capture: true });
     document.addEventListener("visibilitychange", onHide);
     ticker = window.setInterval(tick, 1000);
@@ -154,8 +132,8 @@ export function useBlogEngagement({ page, route, articleSelector = ".ad-blog-pro
   // Só quando os dados chegam: antes disso a rota nova ainda mostra a página antiga.
   watch(page, trackView);
   onBeforeUnmount(() => {
+    setPageContext();
     window.removeEventListener("scroll", onScroll);
-    document.removeEventListener("click", onClick, { capture: true });
     document.removeEventListener("submit", onSubmit, { capture: true });
     document.removeEventListener("visibilitychange", onHide);
     window.clearInterval(ticker);

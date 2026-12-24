@@ -110,7 +110,7 @@ um painel no estilo do app.
 
 ## CTAs e analytics
 
-Todos os cliques usam `data-track-click` ([analytics](analytics.md)):
+O evento vem do destino do link e cada seção tem `data-track-section` ([regra e eventos](analytics.md)). Estes botões têm nome fixo em `data-track-click`:
 
 | Ponto | Destino | Identificador |
 | --- | --- | --- |
@@ -120,7 +120,7 @@ Todos os cliques usam `data-track-click` ([analytics](analytics.md)):
 | Benefícios · Ver práticas de LGPD | `/lgpd` | `beneficios_lgpd` |
 | Benefícios · Quero modernizar minha agenda | WhatsApp | `beneficios_whatsapp_quero_modernizar` |
 | FAQ · Falar com o suporte | WhatsApp | `faq_whatsapp_contato` |
-| FAQ · pergunta *n* | abre/fecha | `faq_pergunta_<n>` |
+| FAQ · pergunta | abre | evento `faq_open`, com o texto da pergunta |
 | Fechamento · Começar agora | `/register` | `final_cta_register_comecar_agora` |
 | Fechamento · Fale com nossa equipe | WhatsApp | `final_cta_whatsapp_fale_com_equipe` |
 | CTA fixo · Começar agora | `/register` | `sticky_register_comecar_agora` |

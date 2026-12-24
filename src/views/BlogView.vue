@@ -134,8 +134,8 @@ async function copyLink() {
             <a
               :href="blogQuery(route.query, { category: '', page: 1 })"
               :aria-current="!route.query.category ? 'page' : undefined"
-              data-blog-event="category_click"
-              data-blog-label="Todos os temas"
+              data-track-event="blog_category_click"
+              data-track-label="Todos os temas"
               >Todos os temas</a
             ><a
               v-for="category in result.categories"
@@ -144,8 +144,8 @@ async function copyLink() {
               :aria-current="
                 route.query.category === category ? 'page' : undefined
               "
-              data-blog-event="category_click"
-              :data-blog-label="category"
+              data-track-event="blog_category_click"
+              :data-track-label="category"
               >{{ category }}</a
             >
           </nav>
@@ -267,8 +267,8 @@ async function copyLink() {
       </template>
       <template v-else-if="post">
         <nav class="ad-blog-breadcrumb" aria-label="Caminho">
-          <a href="/blog" data-blog-event="breadcrumb_click" data-blog-label="Blog">Blog</a><span>/</span
-          ><a :href="blogQuery({ category: post.category })" data-blog-event="breadcrumb_click" :data-blog-label="post.category">{{
+          <a href="/blog" data-track-event="blog_breadcrumb_click" data-track-label="Blog">Blog</a><span>/</span
+          ><a :href="blogQuery({ category: post.category })" data-track-event="blog_breadcrumb_click" :data-track-label="post.category">{{
             post.category
           }}</a>
         </nav>
@@ -307,8 +307,8 @@ async function copyLink() {
                 )"
                 :key="heading.id"
                 :href="`#${heading.id}`"
-                data-blog-event="toc_click"
-                :data-blog-label="heading.text"
+                data-track-event="blog_toc_click"
+                :data-track-label="heading.text"
                 >{{ heading.text }}</a
               >
             </aside>
@@ -318,14 +318,14 @@ async function copyLink() {
               <h2>Fontes e referências</h2>
               <ul>
                 <li v-for="source in post.sources" :key="source.url">
-                  <a :href="source.url" rel="noopener noreferrer" data-blog-event="source_click" :data-blog-label="source.title">{{
+                  <a :href="source.url" rel="noopener noreferrer" data-track-event="blog_source_click" :data-track-label="source.title">{{
                     source.title
                   }}</a>
                 </li>
               </ul>
             </section>
             <nav class="ad-blog-tags" aria-label="Tags">
-              <a v-for="tag in post.tags" :key="tag" :href="blogQuery({ tag })" data-blog-event="tag_click" :data-blog-label="tag"
+              <a v-for="tag in post.tags" :key="tag" :href="blogQuery({ tag })" data-track-event="blog_tag_click" :data-track-label="tag"
                 >#{{ tag }}</a
               >
             </nav>
@@ -336,8 +336,8 @@ async function copyLink() {
                 v-if="post.author?.url"
                 :href="post.author.url"
                 rel="noopener noreferrer"
-                data-blog-event="author_click"
-                :data-blog-label="post.author.name"
+                data-track-event="blog_author_click"
+                :data-track-label="post.author.name"
                 >Sobre o autor</a
               >
             </aside>
@@ -355,16 +355,16 @@ async function copyLink() {
                 variant="outline"
                 target="_blank"
                 rel="noopener noreferrer"
-                data-blog-event="share"
-                data-blog-label="whatsapp"
+                data-track-event="blog_share"
+                data-track-label="whatsapp"
                 >WhatsApp</AppButton
               ><AppButton
                 :href="`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${BLOG_ORIGIN}/blog/${post.slug}`)}`"
                 variant="outline"
                 target="_blank"
                 rel="noopener noreferrer"
-                data-blog-event="share"
-                data-blog-label="linkedin"
+                data-track-event="blog_share"
+                data-track-label="linkedin"
                 >LinkedIn</AppButton
               >
             </nav>
@@ -378,18 +378,18 @@ async function copyLink() {
               :key="article._id"
               :post="article"
               :position="index + 1"
-              event="related_click"
+              event="blog_related_click"
             />
           </div>
         </section>
       </template>
-      <aside class="ad-blog-cta">
+      <aside class="ad-blog-cta" :data-track-section="post ? `fim_do_artigo` : `fim_da_lista`">
         <div>
           <span class="ad-blog-kicker">MENOS BUROCRACIA. MAIS CUIDADO.</span>
           <h2>Sua clínica pode ter<br />uma rotina mais leve.</h2>
           <p>Conheça o Agenda Doutor e dedique mais tempo ao que importa.</p>
         </div>
-        <AppButton to="/register" variant="primary" size="lg" data-blog-event="cta_click" :data-blog-label="post ? `article_cta` : `list_cta`" :data-blog-slug="post?.slug"
+        <AppButton to="/register" variant="primary" size="lg" :data-track-label="post ? `article_cta` : `list_cta`" :data-track-slug="post?.slug"
           >Começar agora <ArrowRight :size="18"
         /></AppButton>
       </aside>

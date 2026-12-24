@@ -5,7 +5,7 @@ import logoWhatsapp from '@/assets/logo_whatsapp.svg'
 </script>
 
 <template>
-  <footer id="footer" class="landing-footer">
+  <footer data-track-section="rodape" id="footer" class="landing-footer">
     <div class="footer-bg-logo">
       <img src="@/assets/logo_texto.svg" alt="" aria-hidden="true" width="632" height="315" loading="lazy" decoding="async" />
     </div>

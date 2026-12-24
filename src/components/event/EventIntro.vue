@@ -71,7 +71,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="intro" aria-labelledby="ticket-title">
+  <section data-track-section="abertura" class="intro" aria-labelledby="ticket-title">
     <div class="intro-grid" aria-hidden="true"></div>
 
     <div ref="stage" class="intro-stage" data-intro-stage>

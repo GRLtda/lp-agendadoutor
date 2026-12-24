@@ -83,9 +83,9 @@ e não envia mensagens nem altera consultas. As ilustrações continuam responsi
 
 ## Painel e testes
 
-`npm run build` e depois `npm run test:blog` cobrem renderização, SEO, cache,
-falhas da API e privacidade das métricas, sem acessar serviços externos. Os
-eventos de leitura estão em [analytics.md](analytics.md#eventos-do-blog).
+`npm run build` e depois `npm run test:blog` cobrem renderização, SEO, cache e
+falhas da API, sem acessar serviços externos. Os eventos de leitura estão em
+[analytics.md](analytics.md#blog) e são testados por `npm run test:analytics`.
 
 A publicação fica em `crm-clinic-admin`, opção **Blog** no menu Gestão, com
 sessão, guarda de rotas, sidebar, topbar e componentes do painel existente.

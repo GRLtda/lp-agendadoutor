@@ -26,7 +26,7 @@ onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
-  <div class="sticky-cta" :class="{ 'is-visible': visible }" :aria-hidden="!visible" :inert="!visible">
+  <div data-track-section="cta_fixo" class="sticky-cta" :class="{ 'is-visible': visible }" :aria-hidden="!visible" :inert="!visible">
     <RouterLink to="/register" class="sc-main" data-track-click="sticky_register_comecar_agora">
       Começar agora <ArrowRight :size="17" />
     </RouterLink>

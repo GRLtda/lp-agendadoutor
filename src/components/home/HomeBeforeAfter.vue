@@ -24,7 +24,7 @@ const chaos = [
 </script>
 
 <template>
-  <section id="beneficios" class="ba" data-before-after aria-labelledby="ba-title">
+  <section data-track-section="beneficios" id="beneficios" class="ba" data-before-after aria-labelledby="ba-title">
     <div class="ba-scene" data-ba-scene>
       <div class="ba-scene-inner">
       <header class="ba-head">

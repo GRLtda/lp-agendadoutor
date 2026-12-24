@@ -16,7 +16,7 @@ onMounted(async () => {
 });
 </script>
 <template>
-  <section
+  <section data-track-section="blog"
     id="blog"
     class="home-blog ad-blog-page"
     aria-labelledby="home-blog-title"
