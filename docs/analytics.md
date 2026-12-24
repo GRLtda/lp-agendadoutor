@@ -20,6 +20,24 @@ Conta **Agenda Doutor**, propriedade **Agenda Doutor - Site**, fluxo `https://ww
 
 A **Métrica otimizada** do fluxo fica **desligada**: ela coletaria o texto pesquisado (`q`) e contaria de novo as mudanças de página, que o site já envia.
 
+Configurações feitas no painel (não ficam no código):
+
+- **Retenção:** 14 meses para eventos e usuários.
+- **Search Console:** vinculado a `agendadoutor.com`.
+- **Evento principal:** `blog_cta_click`, uma vez por sessão e sem valor em dinheiro.
+- **Dimensões personalizadas** (escopo de evento), usadas nos relatórios:
+
+| Nome no painel | Parâmetro |
+| --- | --- |
+| Artigo | `post_title` |
+| Categoria do artigo | `post_category` |
+| Autor do artigo | `post_author` |
+| Origem da visita | `traffic_channel` |
+| Item clicado | `link_label` |
+| Rolagem do artigo | `percent_scrolled` |
+
+Renomear um evento ou parâmetro no código exige o mesmo ajuste no painel, e parâmetro novo só aparece nos relatórios depois de cadastrado como dimensão.
+
 ## Eventos do blog
 
 Enviados por `src/blog/engagement.js` ao GA4 (com parâmetros) e ao Clarity (só o nome).
