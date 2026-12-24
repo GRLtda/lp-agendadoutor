@@ -7,6 +7,7 @@ const UTM_STORAGE_KEY = 'ad_attribution'
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']
 const TRACKED_CLICK_SELECTOR = '[data-track-event], a[href], [data-track-click]'
 const SECTION_DWELL_MS = 1000
+const TITLE_WAIT_MS = 1000
 const KNOWN_EVENTS = new Set(EVENTS)
 const KNOWN_PARAMS = new Set([...REPORT_PARAMS, ...EXTRA_PARAMS])
 const ALLOWED_HOSTS = (import.meta.env.VITE_ANALYTICS_ALLOWED_HOSTS || '')
@@ -301,14 +302,19 @@ export function initBehaviorAnalytics() {
     gaScript.async = true
     gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`
     document.head.appendChild(gaScript)
-    window.gtag('js', new Date())
     // Page views são enviados manualmente (SPA); sem sinais de anúncios.
-    window.gtag('config', GA_MEASUREMENT_ID, {
+    const settings = {
       send_page_view: false,
       page_location: publicLocation(),
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-    })
+    }
+    // O `set` precisa vir ANTES do `js`: no `js` o script do Google já se
+    // configura sozinho e ignora o `config` abaixo. Sem isso ele envia outra
+    // visualização, com o endereço completo (inclusive o texto pesquisado).
+    window.gtag('set', settings)
+    window.gtag('js', new Date())
+    window.gtag('config', GA_MEASUREMENT_ID, settings)
   }
 
   attachTrackedClickEvents()
@@ -317,19 +323,32 @@ export function initBehaviorAnalytics() {
   return true
 }
 
+// Ao trocar de página, o título só muda depois da rota: espera até 1 s por ele.
+function whenTitleIsReady(alreadyReady, send) {
+  if (alreadyReady) return send()
+  const previousTitle = document.title
+  const startedAt = Date.now()
+  const check = () => {
+    if (document.title !== previousTitle || Date.now() - startedAt >= TITLE_WAIT_MS) send()
+    else setTimeout(check, 50)
+  }
+  setTimeout(check, 50)
+}
+
 export function trackRouteView(routePath) {
   if (!routePath || !analyticsInitialized) return
   const location = publicLocation()
   // Clicar no sumário só muda a âncora: não é uma nova visualização.
   if (location === lastTrackedLocation) return
+  const firstView = !lastTrackedLocation
   lastTrackedLocation = location
   const path = routePath.split(/[?#]/)[0]
   if (GA_MEASUREMENT_ID) window.gtag('set', { page_location: location })
   sendClarityEvent(`page_${path}`)
-  sendGaEvent('page_view', {
+  whenTitleIsReady(firstView, () => sendGaEvent('page_view', {
     page_path: path,
     page_location: location,
     page_title: document.title,
     traffic_channel: captureAttribution().channel,
-  })
+  }))
 }

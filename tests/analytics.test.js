@@ -101,7 +101,20 @@ test("clicar no sumário não conta outra visualização", async () => {
   assert.equal(page.views().length, 1);
   window.location = new URL("https://www.agendadoutor.com/");
   page.trackRouteView("/");
+  setTimeout(() => (document.title = "Início"), 80);
+  await new Promise((resolve) => setTimeout(resolve, 300));
   assert.equal(page.views().length, 2);
+  // O título novo chega depois da troca de rota.
+  assert.equal(page.views()[1][2].page_title, "Início");
+});
+
+test("configuração chega antes de o script do Google se configurar sozinho", async () => {
+  await load("https://www.agendadoutor.com/blog?q=segredo");
+  const [first, second] = window.dataLayer.map((item) => [...item]);
+  assert.equal(first[0], "set");
+  assert.equal(first[1].send_page_view, false);
+  assert.equal(first[1].page_location, "https://www.agendadoutor.com/blog");
+  assert.equal(second[0], "js");
 });
 
 test("origem da visita separa IA, busca e redes sociais", async () => {

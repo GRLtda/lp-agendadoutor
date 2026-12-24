@@ -130,6 +130,7 @@ Para aparecerem, o dono da conta precisa cadastrá-los.
 - Nenhum evento leva nome, e-mail, telefone ou texto digitado. Parâmetro fora do catálogo é descartado antes do envio.
 - O texto pesquisado no blog (`q`) nunca é enviado: sai do endereço no GA4, o Clarity não abre em páginas de busca e a API do blog responde nelas com `Referrer-Policy: strict-origin`.
 - O questionário envia só que foi concluído, e seu conteúdo é mascarado nas gravações do Clarity (`data-clarity-mask`). Faça o mesmo em todo formulário novo.
+- As opções do GA4 vão em um `set` **antes** do `js`. O script do Google se configura sozinho no `js` e ignora o `config` da página: na ordem antiga, ele enviava outra visualização com o endereço completo, inclusive o texto pesquisado. Não mude essa ordem.
 - O GA4 é configurado sem sinais nem personalização de anúncios. Mudar só a âncora não conta nova visualização.
 - O Clarity grava sessões. A Política de Privacidade cita cookies de análise, sem nomear as ferramentas.
 
@@ -157,6 +158,6 @@ Os dados não são retroativos: o painel precisa estar pronto antes da publicaç
 
 - `npm run test:analytics`: catálogo, seções, destinos dos links, origem e privacidade. Não precisa de build.
 - `npm run dev`: clique e role a página com o console aberto. Não pode haver requisição a `clarity.ms` nem a `googletagmanager.com`.
-- Em produção, com domínio permitido e navegador comum: **Tempo real** no Google Analytics.
+- Em produção, com domínio permitido e navegador comum: **Tempo real** no Google Analytics. Na aba Rede, filtre por `collect`: cada página aberta gera **um** `en=page_view`. A duplicidade só aparece com o ID real, então confira depois de mexer na configuração.
 
 A apresentação em `/apresentacao/pdn` é um aplicativo separado e não é medida.
