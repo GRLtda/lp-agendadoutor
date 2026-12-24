@@ -124,7 +124,7 @@ export function useBlogEngagement({ page, route, articleSelector = ".ad-blog-pro
   const trackView = () => {
     const current = page.value;
     if (!current || current.kind === "error") return;
-    const key = `${current.kind}:${current.post?.slug || ""}:${route.fullPath}`;
+    const key = `${current.kind}:${current.post?.slug || ""}:${route.fullPath.split("#")[0]}`;
     if (key === viewKey) return;
     viewKey = key;
     reset();
@@ -151,7 +151,8 @@ export function useBlogEngagement({ page, route, articleSelector = ".ad-blog-pro
     document.addEventListener("visibilitychange", onHide);
     ticker = window.setInterval(tick, 1000);
   });
-  watch(() => [page.value, route.fullPath], trackView);
+  // Só quando os dados chegam: antes disso a rota nova ainda mostra a página antiga.
+  watch(page, trackView);
   onBeforeUnmount(() => {
     window.removeEventListener("scroll", onScroll);
     document.removeEventListener("click", onClick, { capture: true });

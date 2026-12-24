@@ -68,13 +68,14 @@ const head = computed(() => {
     '@context': 'https://schema.org',
     '@graph': [
       ...organizationSchema['@graph'],
-      {
+      // O blog descreve a própria página em src/blog/data.js.
+      ...(route.path.startsWith('/blog') ? [] : [{
         '@type': 'WebPage', '@id': canonicalUrl + '#webpage',
         url: canonicalUrl, name: title, description, inLanguage: 'pt-BR',
         isPartOf: { '@id': SITE_URL + '/#website' },
         about: { '@id': SITE_URL + '/#software' },
         publisher: { '@id': SITE_URL + '/#organization' },
-      },
+      }]),
       ...(route.path === '/' ? [{
         '@type': 'FAQPage', '@id': SITE_URL + '/#faq',
         isPartOf: { '@id': SITE_URL + '/#webpage' },

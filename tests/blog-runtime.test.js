@@ -90,4 +90,13 @@ test("artigo expõe SEO/GEO completo e links rastreáveis no HTML inicial", asyn
   assert.match(html, /hreflang="x-default"/);
   assert.match(html, /data-blog-event="source_click"/);
   assert.match(html, /data-blog-event="cta_click"/);
+  // Só o CSS da entrada e do blog; e o artigo não se descreve como "Blog".
+  assert.doesNotMatch(html, /(Lgpd|Privacy|Terms|Survey|Event|Changelog)[A-Za-z]*-[^"]*\.css/);
+  const styles = [...html.matchAll(/<link rel="stylesheet" href="\/([^"]+)"/g)].map((match) => match[1]);
+  const css = styles.map((file) => readFileSync(new URL(`../dist/${file}`, import.meta.url), "utf8")).join("");
+  assert.match(css, /\.ad-blog-prose/);
+  assert.doesNotMatch(html, /"@type":"WebPage","@id":"[^"]*#webpage"/);
+  assert.match(html, /"@type":"Person","name":"Dra\. Ana"/);
+  const team = await renderBlog("/blog/teste", { kind: "article", post: { ...post, author: { name: "Equipe Editorial do Agenda Doutor" } } }, manifest);
+  assert.match(team, /"@type":"Organization","name":"Equipe Editorial/);
 });

@@ -12,6 +12,7 @@ const ALLOW_BOT_TRAFFIC = String(import.meta.env.VITE_ANALYTICS_ALLOW_BOTS || 'f
 
 let analyticsInitialized = false
 let clickTrackingAttached = false
+let lastTrackedLocation = ''
 
 function isBrowser() {
   return typeof window !== 'undefined' && typeof document !== 'undefined'
@@ -99,9 +100,10 @@ function classifyReferrer(referrer) {
     return 'direct'
   }
   if (host.endsWith('agendadoutor.com') || host.endsWith('agendadoutor.com.br')) return 'internal'
+  // IA antes da busca: gemini.google.com também casaria com "google.".
+  if (/(chatgpt|openai|perplexity|claude|gemini|copilot|phind)/.test(host) || /(^|\.)you\.com$/.test(host)) return 'ai_assistant'
   if (/(google|bing|duckduckgo|yahoo|ecosia|brave)\./.test(host)) return 'organic_search'
-  if (/(chatgpt|openai|perplexity|claude|gemini|copilot|you\.com|phind)/.test(host)) return 'ai_assistant'
-  if (/(instagram|facebook|linkedin|t\.co|twitter|x\.com|youtube|tiktok|whatsapp|wa\.me)/.test(host)) return 'social'
+  if (/(instagram|facebook|linkedin|twitter|youtube|tiktok|whatsapp)/.test(host) || /(^|\.)(t\.co|x\.com|wa\.me)$/.test(host)) return 'social'
   return 'referral'
 }
 
@@ -132,6 +134,19 @@ function captureAttribution() {
   } catch {
     return {}
   }
+}
+
+// Endereço enviado às ferramentas de análise: sem o texto pesquisado no blog
+// (`q`), que pode conter dados sensíveis, e sem a âncora.
+function publicLocation() {
+  const url = new URL(window.location.href)
+  url.searchParams.delete('q')
+  url.hash = ''
+  return url.href
+}
+
+function isSearchPage() {
+  return new URLSearchParams(window.location.search).has('q')
 }
 
 function sendGaEvent(eventName, params = {}) {
@@ -186,7 +201,8 @@ export function initBehaviorAnalytics() {
 
   const attribution = captureAttribution()
 
-  if (CLARITY_PROJECT_ID) {
+  // O Clarity grava o endereço completo da página; por isso não abre em buscas.
+  if (CLARITY_PROJECT_ID && !isSearchPage()) {
     ensureClarityQueue()
     const script = document.createElement('script')
     script.async = true
@@ -206,6 +222,7 @@ export function initBehaviorAnalytics() {
     // Page views são enviados manualmente (SPA); sem sinais de anúncios.
     window.gtag('config', GA_MEASUREMENT_ID, {
       send_page_view: false,
+      page_location: publicLocation(),
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
     })
@@ -218,11 +235,17 @@ export function initBehaviorAnalytics() {
 }
 
 export function trackRouteView(routePath) {
-  if (!routePath) return
-  sendClarityEvent(`page_${routePath}`)
+  if (!routePath || !analyticsInitialized) return
+  const location = publicLocation()
+  // Clicar no sumário só muda a âncora: não é uma nova visualização.
+  if (location === lastTrackedLocation) return
+  lastTrackedLocation = location
+  const path = routePath.split(/[?#]/)[0]
+  if (GA_MEASUREMENT_ID) window.gtag('set', { page_location: location })
+  sendClarityEvent(`page_${path}`)
   sendGaEvent('page_view', {
-    page_path: routePath,
-    page_location: window.location.href,
+    page_path: path,
+    page_location: location,
     page_title: document.title,
     traffic_channel: captureAttribution().channel,
   })

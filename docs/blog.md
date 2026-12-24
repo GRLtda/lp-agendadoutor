@@ -15,7 +15,7 @@ O conteúdo vem de `/v1/blog/posts` e `/v1/blog/posts/:slug`. A API fornece
 Markdown renderizado com sanitização, autoria, fontes, imagens e metadados.
 Não existe outro header/footer em um template HTML da API.
 
-Para cada requisição pública, `api/blog.js` consulta a API e renderiza a própria
+Quando a CDN não tem cópia válida, `api/blog.js` consulta a API e renderiza a própria
 aplicação Vue da LP, por `src/blog/entry-server.js`. O documento inicial já
 contém o artigo, os componentes compartilhados e os metadados. O cliente usa
 o estado inicial e o mesmo bundle da LP para menu, navegação e interação.
@@ -23,7 +23,32 @@ o estado inicial e o mesmo bundle da LP para menu, navegação e interação.
 Canonical, description, Open Graph, Twitter Card, BlogPosting e BreadcrumbList
 são definidos em `src/blog/data.js`, sobre a infraestrutura Unhead existente.
 Buscas/filtros são noindex; artigo inexistente e paginação fora da faixa dão
-404 real. Falhas de serviço dão 503, sem cache de HTML editorial.
+404 real. Falhas de serviço dão 503 com `Retry-After` e nunca são guardadas.
+Só o CSS da entrada e do blog entra na página (`blogStyles` em
+`src/blog/entry-server.js`). O artigo é descrito só pelo `BlogPosting`: o
+`WebPage` genérico de `src/App.vue` não sai nas rotas do blog. Autor cujo nome
+começa com "Equipe", "Time" ou "Redação" é publicado como `Organization`.
+
+## Cache
+
+`api/blog.js` define `Vercel-CDN-Cache-Control`, lido só pela Vercel. O
+navegador sempre revalida as páginas.
+
+| Resposta | Tempo na CDN | Se a API falhar |
+| --- | --- | --- |
+| Lista, artigo, sitemap e RSS | 5 minutos, renovação em segundo plano | última cópia por até 1 dia |
+| Imagens | 1 dia | última cópia por até 7 dias |
+| 404 | 1 minuto | sem cópia antiga |
+| Busca (`q`), 503 e HEAD | não guarda | não se aplica |
+
+- Uma publicação, edição ou retirada aparece em cerca de 5 minutos. Após o
+  prazo, a primeira visita ainda pode receber a cópia anterior enquanto a nova é
+  gerada; em página sem visitas, essa cópia pode ter até 1 dia.
+- Um novo deploy da LP começa com a CDN vazia: a proteção só vale para páginas já
+  visitadas depois dele.
+- Para conferir após publicar: `x-vercel-cache` deve ser `MISS` na primeira
+  visita e `HIT` na seguinte.
+- Referência: [Cache-Control na Vercel](https://vercel.com/docs/caching/cache-control-headers).
 
 Os rewrites `/blog` e `/blog/*` foram adicionados ao `vercel.json` existente.
 RSS, sitemap e imagens são encaminhados à API por esse mesmo gateway. As regras
@@ -57,6 +82,10 @@ Pode ser acionado por clique ou teclado; o estado é apenas local à demonstraç
 e não envia mensagens nem altera consultas. As ilustrações continuam responsivas.
 
 ## Painel e testes
+
+`npm run build` e depois `npm run test:blog` cobrem renderização, SEO, cache,
+falhas da API e privacidade das métricas, sem acessar serviços externos. Os
+eventos de leitura estão em [analytics.md](analytics.md#eventos-do-blog).
 
 A publicação fica em `crm-clinic-admin`, opção **Blog** no menu Gestão, com
 sessão, guarda de rotas, sidebar, topbar e componentes do painel existente.

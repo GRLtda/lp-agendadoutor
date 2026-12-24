@@ -50,10 +50,13 @@ const wordCount = (post) =>
     .replace(/<[^>]+>/g, " ")
     .split(/\s+/)
     .filter(Boolean).length;
+// "Equipe Editorial..." é a organização, não uma pessoa.
 const personOrOrg = (author) =>
   author?.name
     ? {
-        "@type": "Person",
+        "@type": /^(equipe|time|redação)\b/i.test(author.name)
+          ? "Organization"
+          : "Person",
         name: author.name,
         ...(author.url ? { url: author.url } : {}),
         ...(author.bio ? { description: author.bio } : {}),

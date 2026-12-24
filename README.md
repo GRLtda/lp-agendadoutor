@@ -15,8 +15,9 @@ Esta landing esta integrada com o Microsoft Clarity para gerar:
 3. Preencha `VITE_CLARITY_PROJECT_ID` no `.env`.
 4. Defina `VITE_ANALYTICS_ALLOWED_HOSTS` com os dominios de producao.
 5. Mantenha `VITE_ANALYTICS_ALLOW_BOTS=false` para ignorar bots/headless.
+6. Opcional: preencha `VITE_GA_MEASUREMENT_ID` para ligar o Google Analytics 4.
 
-Sem `VITE_CLARITY_PROJECT_ID`, o rastreamento fica desativado. Desenvolvimento e testes tambem desativam o Clarity, mesmo com ID configurado. Consulte [controle por ambiente](docs/analytics.md).
+Sem nenhum dos dois IDs, o rastreamento fica desativado. Desenvolvimento e testes tambem o desativam, mesmo com ID configurado. Consulte [metricas, eventos do blog e privacidade](docs/analytics.md).
 
 ## SEO e descoberta por IA
 

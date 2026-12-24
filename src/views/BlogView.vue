@@ -60,7 +60,8 @@ async function load() {
   }
 }
 if (!page.value && !import.meta.env.SSR) load();
-watch(() => route.fullPath, load);
+// Sem a âncora: clicar no sumário não recarrega o artigo.
+watch(() => route.fullPath.split("#")[0], load);
 onBeforeUnmount(() => {
   ++revision;
   controller?.abort();
