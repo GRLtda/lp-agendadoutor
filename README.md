@@ -29,3 +29,7 @@ Consulte [Landing page do evento (`/evento/<código>`)](docs/evento.md) para a e
 ## Página inicial
 
 Consulte [Home da landing page](docs/home.md) para a narrativa com scroll, seções, movimento (GSAP sob demanda e movimento reduzido), fontes dos textos do FAQ, CTAs, analytics e verificação.
+
+## Novidades (`/atualizacao`)
+
+Consulte [Página de novidades](docs/novidades.md) para a origem do conteúdo (API), filtros, ícones por área e verificação.
