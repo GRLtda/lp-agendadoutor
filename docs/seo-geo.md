@@ -6,11 +6,11 @@ A fonte pública de identificação do Agenda Doutor é a landing page em https:
 
 - Vite SSG gera HTML com conteúdo e metadados antes da execução de JavaScript pelo visitante.
 - `src/seo/product.js` compartilha a descrição do produto e **todas** as perguntas do FAQ da home com o JSON-LD, evitando divergências. O FAQ visível e o `FAQPage` têm as mesmas 10 perguntas; links internos de uma resposta (campo `link`) aparecem só na interface. Estrutura da home: [home.md](home.md).
-- `src/App.vue` publica Organization, WebSite, SoftwareApplication e WebPage nas páginas indexáveis. A home também publica FAQPage com as perguntas compartilhadas e acessíveis na interface. Não há preços, avaliações ou certificações adicionados ao schema.
+- `src/App.vue` publica Organization, WebSite, SoftwareApplication e WebPage nas páginas indexáveis (no blog, sem WebPage: a página é descrita em `src/blog/data.js`; ver [blog.md](blog.md#renderização-e-seo)). A home também publica FAQPage com as perguntas compartilhadas e acessíveis na interface. Não há preços, avaliações ou certificações adicionados ao schema.
 - Cada rota pública tem título, descrição e canonical sem parâmetros de rastreamento. Páginas noindex não recebem canonical nem JSON-LD.
-- `public/robots.txt` permite rastreamento público e explicita OAI-SearchBot. A política geral existente para outros robôs, incluindo treinamento, permanece permitida. Robots não substitui autenticação.
+- `public/robots.txt` permite rastreamento público e explicita os robôs de busca e assistentes de IA (OpenAI, Anthropic, Perplexity, Google-Extended e Applebot-Extended). A política geral existente para outros robôs, incluindo treinamento, permanece permitida. Robots não substitui autenticação.
 - `public/sitemap.xml` lista as páginas públicas; questionário e rotas de acesso ao app ficam fora dele.
-- `public/llms.txt` resume identidade, recursos e fontes oficiais. É um arquivo auxiliar, sem garantia de adoção pelas plataformas e sem substituir HTML ou sitemap.
+- `public/llms.txt` resume identidade, recursos, fontes oficiais e o blog (lista, RSS e sitemap). É um arquivo auxiliar, sem garantia de adoção pelas plataformas e sem substituir HTML ou sitemap.
 
 ## Validação e publicação
 

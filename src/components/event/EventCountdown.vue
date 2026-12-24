@@ -57,7 +57,7 @@ onBeforeUnmount(() => window.clearInterval(timer))
 </script>
 
 <template>
-  <section class="countdown" data-countdown aria-labelledby="countdown-title">
+  <section data-track-section="contador" class="countdown" data-countdown aria-labelledby="countdown-title">
     <div class="cd-light" aria-hidden="true"></div>
     <div class="cd-inner">
       <template v-if="!isOver">

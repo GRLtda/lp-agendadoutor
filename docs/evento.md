@@ -84,10 +84,12 @@ restante, mas o prazo vale na API, que recusa o benefício depois do fim.
 
 ## Analytics
 
-Cliques rastreados por `data-track-click` (ver [analytics](analytics.md)):
+Segue a [regra de métricas do site](analytics.md): os botões do cadastro são
+`cta_click`, o WhatsApp é `whatsapp_click` e as perguntas são `faq_open`. As
+seções são `abertura`, `ponte`, `cena_1` a `cena_4`, `manifesto`, `contador`,
+`faq`, `fechamento` e `cta_fixo`. Nomes fixos dos botões (`data-track-click`):
 `event_lp_cta_hero`, `event_lp_cta_countdown`, `event_lp_cta_countdown_ended`,
-`event_lp_cta_final`, `event_lp_cta_sticky`, `event_lp_whatsapp_faq` e
-`event_lp_faq_<n>`. O header usa os mesmos nomes da home
+`event_lp_cta_final`, `event_lp_cta_sticky` e `event_lp_whatsapp_faq`. O header usa os mesmos nomes da home
 (`header_register_comecar_agora`, `mobile_menu_register_comecar_agora`). Os
 acessos ao link são contados pela API e aparecem no admin.
 

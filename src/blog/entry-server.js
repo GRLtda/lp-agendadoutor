@@ -12,15 +12,30 @@ const escape = (value) =>
         char
       ],
   );
+/** CSS da entrada e da tela do blog, sem os estilos das outras páginas. */
+export function blogStyles(manifest) {
+  const files = new Set();
+  const seen = new Set();
+  const visit = (key) => {
+    const item = manifest[key];
+    if (!item || seen.has(key)) return;
+    seen.add(key);
+    (item.imports || []).forEach(visit);
+    (item.css || []).forEach((file) => files.add(file));
+  };
+  Object.keys(manifest)
+    .filter((key) => manifest[key].isEntry)
+    .forEach(visit);
+  visit("src/views/BlogView.vue");
+  return [...files];
+}
 export async function renderBlog(path, page, manifest) {
   // Render the LP app itself, including its existing header, footer, logo and buttons.
   const context = await createApp(path);
   context.initialState.blogPage = page;
   const body = await renderToString(context.app);
   const head = await renderSSRHead(context.head);
-  const styles = [
-    ...new Set(Object.values(manifest).flatMap((entry) => entry.css || [])),
-  ];
+  const styles = blogStyles(manifest);
   const entry =
     Object.values(manifest).find(
       (item) => item.isEntry && item.src === "index.html",

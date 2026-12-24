@@ -1,7 +1,7 @@
 const encoder = new TextEncoder()
 const decoder = new TextDecoder()
 const hex = bytes => Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('')
-const endpoint = (import.meta.env.VITE_API_URL || 'https://apiclinic.squareweb.app').replace(/\/$/, '').replace(/\/v[12]$/, '') + '/v2/presentation/pdn'
+const endpoint = (import.meta.env.VITE_API_URL || 'https://api.agendadoutor.com').replace(/\/$/, '').replace(/\/v[12]$/, '') + '/v2/presentation/pdn'
 
 export function createSecret() {
   return hex(crypto.getRandomValues(new Uint8Array(32)))

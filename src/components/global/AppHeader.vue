@@ -65,6 +65,7 @@ onUnmounted(() => {
 
 <template>
   <header
+    data-track-section="menu"
     class="landing-header"
     :class="{ 'is-scrolled': isScrolled, 'is-hidden': isHidden }"
     :inert="isHidden"

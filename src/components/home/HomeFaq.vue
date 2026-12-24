@@ -16,7 +16,7 @@ function toggle(index) {
 </script>
 
 <template>
-  <section id="faq" class="faq" data-faq aria-labelledby="faq-title">
+  <section data-track-section="faq" id="faq" class="faq" data-faq aria-labelledby="faq-title">
     <div class="faq-inner">
       <div class="faq-aside">
         <div class="faq-intro" data-faq-intro>
@@ -71,7 +71,8 @@ function toggle(index) {
               class="faq-q"
               :aria-expanded="openIndex === i"
               :aria-controls="`faq-a-${i}`"
-              :data-track-click="`faq_pergunta_${i + 1}`"
+              data-track-event="faq_open"
+              :data-track-label="item.question"
               @click="toggle(i)"
             >
               <span class="faq-n">{{ String(i + 1).padStart(2, '0') }}</span>

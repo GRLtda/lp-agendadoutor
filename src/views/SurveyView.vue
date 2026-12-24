@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
+import { trackEvent } from '@/services/behaviorAnalytics'
 
 const formData = ref({
   name: '',
@@ -37,6 +38,8 @@ const submitSurvey = async () => {
 
     if (response.ok) {
         submitted.value = true
+        // Só que foi enviado: as respostas nunca vão para as métricas.
+        trackEvent('form_sent', { link_label: 'questionario' })
         window.scrollTo({ top: 0, behavior: 'smooth' })
     } else {
         // A API diz o motivo (campo inválido ou muitas tentativas).
@@ -54,7 +57,7 @@ const submitSurvey = async () => {
 </script>
 
 <template>
-  <div class="survey-page">
+  <div class="survey-page" data-clarity-mask="true">
     <div class="survey-card">
       
       <!-- Cabeçalho -->

@@ -37,7 +37,7 @@ const appointments = [
 </script>
 
 <template>
-  <section class="hero" data-hero data-hide-sticky aria-labelledby="hero-title">
+  <section data-track-section="abertura" class="hero" data-hero data-hide-sticky aria-labelledby="hero-title">
     <div class="hero-backdrop" aria-hidden="true">
       <span class="hero-grid"></span>
       <span class="hero-glow"></span>

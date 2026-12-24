@@ -5,7 +5,28 @@ import {
   blogList,
 } from "../dist/server/entry-server.js";
 
+const DAY = 86400;
 let manifest;
+
+/**
+ * Guarda a resposta na CDN da Vercel. Depois de `fresh` segundos ela é
+ * renovada em segundo plano e, se a API falhar, a última cópia boa continua no
+ * ar por até `stale` segundos. O navegador sempre revalida.
+ */
+function cacheOnCdn(req, res, fresh, stale = 0) {
+  if (req.method !== "GET") return;
+  res.setHeader(
+    "Vercel-CDN-Cache-Control",
+    [
+      "public",
+      `s-maxage=${fresh}`,
+      ...(stale
+        ? [`stale-while-revalidate=${stale}`, `stale-if-error=${stale}`]
+        : []),
+    ].join(", "),
+  );
+}
+const BROWSER_REVALIDATES = "public, max-age=0, must-revalidate";
 export default async function handler(req, res) {
   if (!["GET", "HEAD"].includes(req.method)) return res.status(405).end();
   const path = Array.isArray(req.query.path)
@@ -62,6 +83,13 @@ export default async function handler(req, res) {
       ])
         if (response.headers.has(key))
           res.setHeader(key, response.headers.get(key));
+      if (response.status === 200) {
+        if (path.endsWith(".xml")) {
+          res.setHeader("Cache-Control", BROWSER_REVALIDATES);
+          cacheOnCdn(req, res, 300, DAY);
+        } else cacheOnCdn(req, res, DAY, 7 * DAY);
+      } else if (response.status !== 304)
+        res.setHeader("Cache-Control", "no-store");
       res.status(response.status);
       return req.method === "HEAD" || response.status === 304
         ? res.end()
@@ -93,10 +121,24 @@ export default async function handler(req, res) {
     res.status(page.status || 200);
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     if (page.kind === "error") res.setHeader("X-Robots-Tag", "noindex");
+    if (page.status === 503) res.setHeader("Retry-After", "120");
+    else if (params.has("q"))
+      // Busca: não guarda nem repassa o texto pesquisado à página seguinte.
+      res.setHeader("Referrer-Policy", "strict-origin");
+    else {
+      res.setHeader("Cache-Control", BROWSER_REVALIDATES);
+      // O 404 também é guardado, por pouco tempo, para substituir a cópia de
+      // um artigo que saiu do ar.
+      if (page.status === 404) cacheOnCdn(req, res, 60);
+      else cacheOnCdn(req, res, 300, DAY);
+    }
     return req.method === "HEAD" ? res.end() : res.send(html);
   } catch (error) {
     console.error("[blog] Failed to render public page:", error.message);
+    res.removeHeader("Vercel-CDN-Cache-Control");
+    res.setHeader("Cache-Control", "no-store");
     res.setHeader("X-Robots-Tag", "noindex");
+    res.setHeader("Retry-After", "120");
     return res
       .status(503)
       .send(
